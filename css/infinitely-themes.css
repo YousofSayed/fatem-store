@@ -1,0 +1,34 @@
+/* Theme: MegaMart | Mode: light (Default) */
+[data-theme="megamart"],
+[data-theme="megamart"][data-mode="light"] {
+  --colors-color-bg: #ffe4e6;
+  --colors-color-bg-2: #fff1f2;
+  --colors-color-surface: rgba(255,255,255,0.75);
+  --colors-color-surface-strong: rgba(255,255,255,0.95);
+  --colors-color-border: rgba(15,23,42,0.10);
+  --colors-color-text: #0f172a;
+  --colors-color-text-muted: #475569;
+  --colors-color-primary: #0b84cc;
+  --colors-color-primary-soft: #0284c7;
+  --colors-color-accent: #eab308;
+  --colors-color-footer: #0b84cc;
+  --effects-shadow-card: 0 10px 30px rgba(15,23,42,0.10);
+  --effects-radius-card: 1rem;
+}
+
+/* Theme: MegaMart | Mode: dark  */
+[data-theme="megamart"][data-mode="dark"] {
+  --colors-color-bg: #ffe4e6;
+  --colors-color-bg-2: #fff1f2;
+  --colors-color-surface: rgba(255,255,255,0.75);
+  --colors-color-surface-strong: rgba(255,255,255,0.95);
+  --colors-color-border: rgba(136,19,55,0.15);
+  --colors-color-text: #881337;
+  --colors-color-text-muted: #9f1239;
+  --colors-color-primary: #0b84cc;
+  --colors-color-primary-soft: #38bdf8;
+  --colors-color-accent: #facc15;
+  --colors-color-footer: #0b84cc;
+  --effects-shadow-card: 0 10px 30px rgba(0,0,0,0.35);
+  --effects-radius-card: 1rem;
+}

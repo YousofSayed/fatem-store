@@ -1,0 +1,1053 @@
+
+    <!DOCTYPE html>
+    <html
+      lang="en"
+      data-theme="MegaMart"
+      data-mode="dark"
+    >
+      <head>
+        
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <title></title>
+    <link
+      rel="icon"
+      href="./logo.png"
+    />
+
+    <link rel="stylesheet" href="./css/infinitely-themes.css" />
+    <link rel="stylesheet" href="./global/infinitely.css" />
+    <link rel="stylesheet" href="./global/global.css" />
+    <link rel="stylesheet" href="./css/fonts.css" />
+    <link rel="stylesheet" href="./css/tailwind/index.css" />
+    <link href="./css/symbols.css" rel="stylesheet" />
+    <link href="./css/templates.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="./libs/css/toastify.min.css" />
+<link rel="stylesheet" href="./libs/css/notyf.css" />
+
+    <link rel="stylesheet" href="./css/index.css" />
+
+    <script defer="true" async="true"  src="https://accounts.google.com/gsi/client" ></script>
+    
+
+
+      
+      </head>
+      <body
+        id="iobf" inf-class-name="infcls-NTE1NA4204-5365-129" v-scope="{
+    showCart: false,
+    routeName: /**  @type{import('navigo').Match} */ ({}),
+    singleProduct: {
+        id: /** @type{string} */ (''),
+        product_meta: /** @type {typeof SafkaProducts['products'][number]} */ (null)
+    },
+
+    cartItems: /** @type {typeof CartItems.cart_items} */ (parse(localStorage.getItem(`cart`) || '[]',) || []),
+
+    addToCart(
+        property_id = /** @type {string} */ (null),
+        property_price = /** @type {number} */ (null),
+        product_id = /** @type {string} */ (null),
+        product_meta = /** @type {typeof SafkaProducts.products[0]} */ (null),
+        qty = /** @type {number} */ (1)
+    ) {
+        if (!product_meta) return;
+        const cartItem = this.cartItems.find(crt =&gt; crt.property_id === property_id)
+        if (cartItem) {
+            // alert(`Dude please you already added it`);
+
+            if (qty) {
+                this.cartItems = this.cartItems.find(item =&gt; {
+                    if (item.property_id === property_id) {
+                        if (qty !== (item.qty || 1)) (item.qty = qty)
+                    }
+                    return item;
+                });
+
+                localStorage.setItem('cart', JSON.stringify(this.cartItems));
+                setStatus('Added to cart successfully', 'success');
+            } else {
+                setStatus(`You've already added this to your cart!`);
+            }
+
+
+            return;
+        }
+        this.cartItems = [...this.cartItems, {
+            property_id,
+            product_id,
+            property_price,
+            product_meta,
+        }];
+        localStorage.setItem('cart', JSON.stringify(this.cartItems));
+        setStatus('Added to cart successfully', 'success')
+    },
+
+    incQty(property_id) {
+        this.cartItems = this.cartItems.map(item =&gt; {
+            if (item.property_id === property_id) {
+                !item.qty &amp;&amp; (item.qty = 1);
+                item.qty++
+            }
+
+            return item
+        });
+
+        localStorage.setItem('cart', JSON.stringify(this.cartItems));
+    },
+
+    decQty(property_id) {
+        this.cartItems = this.cartItems.map(item =&gt; {
+            if (item.property_id === property_id) {
+                !item.qty &amp;&amp; (item.qty = 1);
+                item.qty &gt; 1 &amp;&amp; (item.qty--)
+            }
+
+            return item
+        });
+
+        localStorage.setItem('cart', JSON.stringify(this.cartItems));
+    },
+
+    getCartItemProperty(
+        property_id = /** @type {string} */ (null),
+        cartItem = /** @type {(typeof CartItems)['cart_items'][number]} */ (null)
+    ) {
+        return cartItem.product_meta.properties.find(pr =&gt; pr._id === property_id)
+    },
+    navigo: (() =&gt; {
+        // Initialize the root hash route if no route exists
+        // if (!window.location.hash) {
+        //     window.history.replaceState(
+        //         null,
+        //         '',
+        //         `${window.location.pathname}${window.location.search}#/`
+        //     );
+        // }
+
+        return new Navigo('/', {
+            noMatchWarning: true,
+            hash: true,
+        });
+    })(),
+
+}" v-effect="navigo.on('/product/:id', ({
+    data
+}) =&gt; {
+    console.log('Product:', data.id);
+    // alert(data.id)
+    singleProduct = {
+        ...singleProduct,
+        id: data.id
+    }
+});
+
+navigo.on(`*`, (match) =&gt; {
+    routeName = match;
+    console.log(&quot; Current route:  &quot;, routeName);
+
+}, {
+    after() {
+        navigo.updatePageLinks()
+    },
+    leave() {
+        navigo.updatePageLinks()
+    }
+});
+
+navigo.resolve(window.location.hash ?
+    undefined :
+    &quot;/&quot;);
+navigo.updatePageLinks()" v-auto-animate="true" class="infcls-NTE1NA4204-5365-129 bg-rose-100 h-screen overflow-hidden max-h-screen"
+      >
+        
+        <section v-if="routeName.url === &quot;/&quot; || routeName.url === &quot;&quot;" v-auto-animate="true" hide="false" class="section h-screen overflow-y-auto min-h-screen flex-col overflow-x-hidden" data-gjs-type="section" data-gjs-custom-name="Main">
+        <section v-if="showCart" hide="true" v-auto-animate="true" class="right-0 top-0 z-[99999999] h-full max-md:w-[400px] md:w-[500px] backdrop-blur-md fixed bg-rose-50/30 border-l-2 border-l-rose-600 flex flex-col gap-2 p-2 max-sm:w-[90%]" data-gjs-type="section" data-gjs-editable="true" data-gjs-custom-name="Cart Aside">
+            <section class="section p-10 flex items-center justify-between bg-rose-100/20 backdrop-blur-md rounded bg-rose-50/60" data-gjs-type="section">
+                <div class="inf-block p-10 gap-2 items-center" data-gjs-type="block">
+                    <h1 class="p-10 rounded bg-rose-600 text-white rounded-lg" data-gjs-tagName="h1" data-gjs-type="heading" data-gjs-tagname="h1">Shopping Cart</h1>
+                    <p v-show="Boolean(cartItems.length)" v-text="cartItems.length" class="rounded-full self-center flex justify-center !p-[unset] !m-[unset] w-5 h-5 text-center items-center text-[10px] bg-rose-200 text-rose-600" data-gjs-type="text">0</p>
+                </div>
+                <div class="inf-block p-10 items-center gap-2" data-gjs-type="block">
+                    <div class="inf-block p-10 bg-rose-200 rounded-full" data-gjs-type="block"><infinitely-svg id="ikxq1u4-2" choose-svg="./assets/cart-large-minimalistic-svgrepo-com.svg" class="w-6 [&_path]:stroke-rose-600 [&_path]:fill-rose-600" data-gjs-type="inf-svg"><svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink" ratiodefault":true}"="" data-gjs-type="svg" data-gjs-draggable="false" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-layerable="false" data-gjs-selectable="false" data-gjs-hoverable="false"><path d="M7.5 18C8.32843 18 9 18.6716 9 19.5C9 20.3284 8.32843 21 7.5 21C6.67157 21 6 20.3284 6 19.5C6 18.6716 6.67157 18 7.5 18Z" stroke="#1C274C" stroke-width="1.5" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path d="M16.5 18.0001C17.3284 18.0001 18 18.6716 18 19.5001C18 20.3285 17.3284 21.0001 16.5 21.0001C15.6716 21.0001 15 20.3285 15 19.5001C15 18.6716 15.6716 18.0001 16.5 18.0001Z" stroke="#1C274C" stroke-width="1.5" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path d="M2.26121 3.09184L2.50997 2.38429H2.50997L2.26121 3.09184ZM2.24876 2.29246C1.85799 2.15507 1.42984 2.36048 1.29246 2.75124C1.15507 3.14201 1.36048 3.57016 1.75124 3.70754L2.24876 2.29246ZM4.58584 4.32298L5.20507 3.89983V3.89983L4.58584 4.32298ZM5.88772 14.5862L5.34345 15.1022H5.34345L5.88772 14.5862ZM20.6578 9.88275L21.3923 10.0342L21.3933 10.0296L20.6578 9.88275ZM20.158 12.3075L20.8926 12.4589L20.158 12.3075ZM20.7345 6.69708L20.1401 7.15439L20.7345 6.69708ZM19.1336 15.0504L18.6598 14.469L19.1336 15.0504ZM5.70808 9.76V7.03836H4.20808V9.76H5.70808ZM2.50997 2.38429L2.24876 2.29246L1.75124 3.70754L2.01245 3.79938L2.50997 2.38429ZM10.9375 16.25H16.2404V14.75H10.9375V16.25ZM5.70808 7.03836C5.70808 6.3312 5.7091 5.7411 5.65719 5.26157C5.60346 4.76519 5.48705 4.31247 5.20507 3.89983L3.96661 4.74613C4.05687 4.87822 4.12657 5.05964 4.1659 5.42299C4.20706 5.8032 4.20808 6.29841 4.20808 7.03836H5.70808ZM2.01245 3.79938C2.68006 4.0341 3.11881 4.18965 3.44166 4.34806C3.74488 4.49684 3.87855 4.61727 3.96661 4.74613L5.20507 3.89983C4.92089 3.48397 4.54304 3.21763 4.10241 3.00143C3.68139 2.79485 3.14395 2.60719 2.50997 2.38429L2.01245 3.79938ZM4.20808 9.76C4.20808 11.2125 4.22171 12.2599 4.35876 13.0601C4.50508 13.9144 4.79722 14.5261 5.34345 15.1022L6.43198 14.0702C6.11182 13.7325 5.93913 13.4018 5.83723 12.8069C5.72607 12.1578 5.70808 11.249 5.70808 9.76H4.20808ZM10.9375 14.75C9.52069 14.75 8.53763 14.7482 7.79696 14.6432C7.08215 14.5418 6.70452 14.3576 6.43198 14.0702L5.34345 15.1022C5.93731 15.7286 6.69012 16.0013 7.58636 16.1283C8.45674 16.2518 9.56535 16.25 10.9375 16.25V14.75ZM4.95808 6.87H17.0888V5.37H4.95808V6.87ZM19.9232 9.73135L19.4235 12.1561L20.8926 12.4589L21.3923 10.0342L19.9232 9.73135ZM17.0888 6.87C17.9452 6.87 18.6989 6.871 19.2937 6.93749C19.5893 6.97053 19.8105 7.01643 19.9659 7.07105C20.1273 7.12776 20.153 7.17127 20.1401 7.15439L21.329 6.23978C21.094 5.93436 20.7636 5.76145 20.4632 5.65587C20.1567 5.54818 19.8101 5.48587 19.4604 5.44678C18.7646 5.369 17.9174 5.37 17.0888 5.37V6.87ZM21.3933 10.0296C21.5625 9.18167 21.7062 8.47024 21.7414 7.90038C21.7775 7.31418 21.7108 6.73617 21.329 6.23978L20.1401 7.15439C20.2021 7.23508 20.2706 7.38037 20.2442 7.80797C20.2168 8.25191 20.1002 8.84478 19.9223 9.73595L21.3933 10.0296ZM16.2404 16.25C17.0021 16.25 17.6413 16.2513 18.1566 16.1882C18.6923 16.1227 19.1809 15.9794 19.6074 15.6318L18.6598 14.469C18.5346 14.571 18.3571 14.6525 17.9744 14.6994C17.5712 14.7487 17.0397 14.75 16.2404 14.75V16.25ZM19.4235 12.1561C19.2621 12.9389 19.1535 13.4593 19.0238 13.8442C18.9007 14.2095 18.785 14.367 18.6598 14.469L19.6074 15.6318C20.0339 15.2842 20.2729 14.8346 20.4453 14.3232C20.6111 13.8312 20.7388 13.2049 20.8926 12.4589L19.4235 12.1561Z" fill="#1C274C" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /></svg></infinitely-svg></div><infinitely-svg id="ig24ej" choose-svg="./assets/close-svgrepo-com.svg" v-on:click.prevent="showCart = false" class="w-6 hover:fill-rose-600 [&:hover_path]:fill-rose-600 [&_path]:transition-all cursor-pointer" data-gjs-type="inf-svg"><svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink" choose-svg="./assets/close-svgrepo-com.svg" v-on:click.prevent="showCart = false" class="w-6 hover:fill-rose-600 [&:hover_path]:fill-rose-600 [&_path]:transition-all cursor-pointer" data-gjs-type="svg" data-gjs-draggable="false" data-gjs-droppable="false" data-gjs-resizable="{&quot;ratioDefault&quot;:true}" data-gjs-layerable="false" data-gjs-selectable="false" data-gjs-hoverable="false"><path d="M20.7457 3.32851C20.3552 2.93798 19.722 2.93798 19.3315 3.32851L12.0371 10.6229L4.74275 3.32851C4.35223 2.93798 3.71906 2.93798 3.32854 3.32851C2.93801 3.71903 2.93801 4.3522 3.32854 4.74272L10.6229 12.0371L3.32856 19.3314C2.93803 19.722 2.93803 20.3551 3.32856 20.7457C3.71908 21.1362 4.35225 21.1362 4.74277 20.7457L12.0371 13.4513L19.3315 20.7457C19.722 21.1362 20.3552 21.1362 20.7457 20.7457C21.1362 20.3551 21.1362 19.722 20.7457 19.3315L13.4513 12.0371L20.7457 4.74272C21.1362 4.3522 21.1362 3.71903 20.7457 3.32851Z" fill="#0F0F0F" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{&quot;ratioDefault&quot;:true}" data-gjs-tagname="path" /></svg></infinitely-svg>
+                </div>
+            </section>
+            <section v-auto-animate="true" class="section p-10 h-full rounded bg-rose-50/60 flex flex-col gap-2 overflow-y-auto" data-gjs-type="section">
+                <div v-for="(cartItem , i) in cartItems" v-bind:key="cartItem.property_id" class="w-full ring-1 rounded-3xl bg-white p-4 shadow-md ring-rose-200" data-gjs-type="block">
+                    <div class="flex items-start gap-3" data-gjs-type="block">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3R5bGU9ImZpbGw6IHJnYmEoMCwwLDAsMC4xNSk7IHRyYW5zZm9ybTogc2NhbGUoMC43NSkiPgogICAgICAgIDxwYXRoIGQ9Ik04LjUgMTMuNWwyLjUgMyAzLjUtNC41IDQuNSA2SDVtMTYgMVY1YTIgMiAwIDAgMC0yLTJINWMtMS4xIDAtMiAuOS0yIDJ2MTRjMCAxLjEuOSAyIDIgMmgxNGMxLjEgMCAyLS45IDItMnoiPjwvcGF0aD4KICAgICAgPC9zdmc+" v-bind:src="cartItem.product_meta.image" v-bind:alt="cartItem.product_meta.name" class="h-20 w-20 shrink-0 rounded-xl object-cover bg-rose-50 no-drop" data-gjs-type="image" data-gjs-void="true">
+                        <div class="min-w-0 flex-1" data-gjs-type="block">
+                            <div class="flex items-start justify-between gap-2" data-gjs-type="block">
+                                <h3 v-bind:dir="getTextDir(cartItem.product_meta.name)" class="line-clamp-2 text-sm font-black leading-snug text-stone-900" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">
+                                    ${cartItem.product_meta.name}</h3>
+                                <button type="button" v-on:click="addClickClass(`${(() => {
+  const uuid = crypto.randomUUID();
+  $el.setAttribute('inf-interaction-loop-id', uuid);
+  return `[inf-interaction-loop-id=&quot;${uuid}&quot;]`
+})()}`, `click`);
+
+removeItemFfromCart()" aria-label="Remove item" title="Remove" interaction-instance-id="NTQwNw11461-7817217" main-interaction-id="iNNNTI1NQ7313-3914479" v-scope="{
+    removeItemFfromCart() {
+        cartItems = cartItems.filter(item=>{
+            return item.property_id !== cartItem.property_id
+        });
+
+        localStorage.setItem('cart' , JSON.stringify(cartItems))
+    }
+}" class="shrink-0 rounded-full text-stone-400 transition hover:bg-rose-50 hover:text-rose-600 flex items-center justify-self-center justify-center w-7 h-7 cursor-pointer" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">✕</button>
+                            </div>
+                            <p v-bind:dir="getTextDir(getCartItemProperty(cartItem.property_id, cartItem)?.key || '')" class="mt-0.5 truncate text-xs font-semibold text-stone-500" data-gjs-type="text">
+                                ${getCartItemProperty(cartItem.property_id, cartItem)?.key || ''}</p>
+                            <p class="mt-1 text-xs text-stone-400" data-gjs-type="text">${cartItem.property_price} EGP
+                                <span class="text-stone-300" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">/ item</span>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-3 flex items-center justify-between gap-3" data-gjs-type="block">
+                        <div class="inline-flex items-center rounded-full p-1 ring-1 gap-1 rounded-2xl bg-white p-1.5 shadow-sm ring-rose-200" data-gjs-type="block">
+                            <button type="button" v-on:click="addClickClass(`${(() => {
+  const uuid = crypto.randomUUID();
+  $el.setAttribute('inf-interaction-loop-id', uuid);
+  return `[inf-interaction-loop-id=&quot;${uuid}&quot;]`
+})()}`, `click`)
+
+decQty(cartItem.property_id)" aria-label="Decrease quantity" interaction-instance-id="NTUwNA13308-2898205" main-interaction-id="iNNNTI1NQ7313-3914479" class="flex items-center justify-center rounded-full bg-white font-black text-stone-700 shadow-sm transition hover:bg-rose-600 hover:text-white active:scale-90 h-9 w-9 text-lg ring-1 ring-rose-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">−</button>
+                            <span class="w-10 text-center text-sm font-black tabular-nums text-stone-900" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">${cartItem.qty || 1}</span>
+                            <button type="button" aria-label="Increase quantity" v-bind:class="{
+ [`inc-${i}`] : true
+}" v-on:click="incQty(cartItem.property_id)" interaction-instance-id="NTI4NQ13409-339821" main-interaction-id="iNNNTI1NQ7313-3914479" class="flex items-center justify-center rounded-full bg-rose-600 font-black text-white shadow-sm transition hover:bg-rose-700 active:scale-90 h-9 w-9 text-lg shadow-rose-600/25 cursor-pointer" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">+</button>
+                        </div>
+                        <div class="text-right" data-gjs-type="block">
+                            <p class="text-[11px] font-bold uppercase tracking-wide text-stone-400" data-gjs-type="text">Total</p>
+                            <p v-scope="{
+    getCartItemTotal() {
+        return cartItem.property_price * (cartItem?.qty || 1)
+    }
+}" class="text-base font-black text-rose-600" data-gjs-type="text">${getCartItemTotal(cartItem)} EGP</p>
+                        </div>
+                    </div>
+                </div>
+                <h1 v-if="!cartItems.length" class="text-center p-4 bg-rose-600 text-white animate-pulse rounded-lg justify-self-center" data-gjs-tagName="h1" data-gjs-type="heading" data-gjs-tagname="h1">Cart is empty</h1>
+            </section>
+            <section id="NTY3NQ8482" v-if="cartItems.length" class="section p-10 flex flex-col gap-2 bg-rose-50/60 rounded-lg" data-gjs-type="section">
+                <div class="inf-block p-10 w-full justify-between items-center gap-2" data-gjs-type="block">
+                    <p class="p-10" data-gjs-type="text">Subtotal</p>
+                    <p content-lang="javascript" v-scope="{
+    getCartSubTotal() {
+        const subtotal = cartItems.reduce((total, item) => {
+            console.log('item', item, total, item.property_price)
+            return total + Number(item.property_price * (item.qty || 1))
+        }, 0);
+
+        return subtotal;
+    }
+}" class="p-10 rounded-full bg-rose-600 text-white" data-gjs-type="text">${getCartSubTotal()} EGP</p>
+                </div>
+                <button id="i7wk4i" v-on:click.prevent="navigo.navigate('/checkout')" interaction-id="iNNNTI1NQ7313-3914479" v-on:click="addClickClass(`${(()=>{
+                    const uuid = crypto.randomUUID();
+                      $el.setAttribute('inf-interaction-loop-id', uuid);
+                      return `[inf-interaction-loop-id=&quot;${uuid}&quot;]`
+                    })()}`,`click`)" class="p-3 rounded-lg bg-rose-600 text-white cursor-pointer" data-gjs-type="button">Go to checkout</button><button interaction-instance-id="NDk4OA1794-7423208" main-interaction-id="iNNNTI1NQ7313-3914479" v-on:click="addClickClass(`${(()=>{
+                    const uuid = crypto.randomUUID();
+                      $el.setAttribute('inf-interaction-loop-id', uuid);
+                      return `[inf-interaction-loop-id=&quot;${uuid}&quot;]`
+                    })()}`,`click`)" class="rounded-lg p-3 bg-white cursor-pointer" data-gjs-type="button">Clear cart</button>
+            </section>
+        </section>
+        <section id="NTM3NA17343" draggable="true" class="section p-10 sticky top-0 z-[9999] backdrop-blur-md" data-gjs-type="section" data-gjs-custom-name="Header">
+            <section id="ie6a6-2-2" draggable="true" class="inf-container container m-auto rounded-lg flex justify-between items-center bg-white/40 backdrop-blur-md px-2 py-2" data-gjs-type="container">
+                <p id="ifykb-2-2" draggable="true" inf-class-name="infcls-NDk4Ng6336-4356-219" class="w-fit text-3xl infcls-NDk4Ng6336-4356-219 font-bold text-5xl text-rose-600" data-gjs-type="text">Fatem</p>
+                <div id="NTYxMg16185" draggable="true" v-on:click="showCart = !showCart" class="inf-block p-10 flex items-center w-fit cursor-pointer gap-2 relative" data-gjs-type="block">
+                    <infinitely-svg id="i2i6-2-2-2-2" draggable="true" choose-svg="./assets/cart-large-minimalistic-svgrepo-com.svg" class="[&_path]:stroke-rose-600 [&_g]:stroke-rose-600 fill-none [&_path]:fill-none w-6 text-rose-600" data-gjs-type="inf-svg"><svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink" ratiodefault":true}"="" data-gjs-type="svg" data-gjs-draggable="false" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-layerable="false" data-gjs-selectable="false" data-gjs-hoverable="false"><path d="M7.5 18C8.32843 18 9 18.6716 9 19.5C9 20.3284 8.32843 21 7.5 21C6.67157 21 6 20.3284 6 19.5C6 18.6716 6.67157 18 7.5 18Z" stroke="#1C274C" stroke-width="1.5" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path d="M16.5 18.0001C17.3284 18.0001 18 18.6716 18 19.5001C18 20.3285 17.3284 21.0001 16.5 21.0001C15.6716 21.0001 15 20.3285 15 19.5001C15 18.6716 15.6716 18.0001 16.5 18.0001Z" stroke="#1C274C" stroke-width="1.5" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path d="M2.26121 3.09184L2.50997 2.38429H2.50997L2.26121 3.09184ZM2.24876 2.29246C1.85799 2.15507 1.42984 2.36048 1.29246 2.75124C1.15507 3.14201 1.36048 3.57016 1.75124 3.70754L2.24876 2.29246ZM4.58584 4.32298L5.20507 3.89983V3.89983L4.58584 4.32298ZM5.88772 14.5862L5.34345 15.1022H5.34345L5.88772 14.5862ZM20.6578 9.88275L21.3923 10.0342L21.3933 10.0296L20.6578 9.88275ZM20.158 12.3075L20.8926 12.4589L20.158 12.3075ZM20.7345 6.69708L20.1401 7.15439L20.7345 6.69708ZM19.1336 15.0504L18.6598 14.469L19.1336 15.0504ZM5.70808 9.76V7.03836H4.20808V9.76H5.70808ZM2.50997 2.38429L2.24876 2.29246L1.75124 3.70754L2.01245 3.79938L2.50997 2.38429ZM10.9375 16.25H16.2404V14.75H10.9375V16.25ZM5.70808 7.03836C5.70808 6.3312 5.7091 5.7411 5.65719 5.26157C5.60346 4.76519 5.48705 4.31247 5.20507 3.89983L3.96661 4.74613C4.05687 4.87822 4.12657 5.05964 4.1659 5.42299C4.20706 5.8032 4.20808 6.29841 4.20808 7.03836H5.70808ZM2.01245 3.79938C2.68006 4.0341 3.11881 4.18965 3.44166 4.34806C3.74488 4.49684 3.87855 4.61727 3.96661 4.74613L5.20507 3.89983C4.92089 3.48397 4.54304 3.21763 4.10241 3.00143C3.68139 2.79485 3.14395 2.60719 2.50997 2.38429L2.01245 3.79938ZM4.20808 9.76C4.20808 11.2125 4.22171 12.2599 4.35876 13.0601C4.50508 13.9144 4.79722 14.5261 5.34345 15.1022L6.43198 14.0702C6.11182 13.7325 5.93913 13.4018 5.83723 12.8069C5.72607 12.1578 5.70808 11.249 5.70808 9.76H4.20808ZM10.9375 14.75C9.52069 14.75 8.53763 14.7482 7.79696 14.6432C7.08215 14.5418 6.70452 14.3576 6.43198 14.0702L5.34345 15.1022C5.93731 15.7286 6.69012 16.0013 7.58636 16.1283C8.45674 16.2518 9.56535 16.25 10.9375 16.25V14.75ZM4.95808 6.87H17.0888V5.37H4.95808V6.87ZM19.9232 9.73135L19.4235 12.1561L20.8926 12.4589L21.3923 10.0342L19.9232 9.73135ZM17.0888 6.87C17.9452 6.87 18.6989 6.871 19.2937 6.93749C19.5893 6.97053 19.8105 7.01643 19.9659 7.07105C20.1273 7.12776 20.153 7.17127 20.1401 7.15439L21.329 6.23978C21.094 5.93436 20.7636 5.76145 20.4632 5.65587C20.1567 5.54818 19.8101 5.48587 19.4604 5.44678C18.7646 5.369 17.9174 5.37 17.0888 5.37V6.87ZM21.3933 10.0296C21.5625 9.18167 21.7062 8.47024 21.7414 7.90038C21.7775 7.31418 21.7108 6.73617 21.329 6.23978L20.1401 7.15439C20.2021 7.23508 20.2706 7.38037 20.2442 7.80797C20.2168 8.25191 20.1002 8.84478 19.9223 9.73595L21.3933 10.0296ZM16.2404 16.25C17.0021 16.25 17.6413 16.2513 18.1566 16.1882C18.6923 16.1227 19.1809 15.9794 19.6074 15.6318L18.6598 14.469C18.5346 14.571 18.3571 14.6525 17.9744 14.6994C17.5712 14.7487 17.0397 14.75 16.2404 14.75V16.25ZM19.4235 12.1561C19.2621 12.9389 19.1535 13.4593 19.0238 13.8442C18.9007 14.2095 18.785 14.367 18.6598 14.469L19.6074 15.6318C20.0339 15.2842 20.2729 14.8346 20.4453 14.3232C20.6111 13.8312 20.7388 13.2049 20.8926 12.4589L19.4235 12.1561Z" fill="#1C274C" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /></svg></infinitely-svg>
+
+                    <div v-if="cartItems.length" class="absolute flex items-center justify-center bg-black text-white rounded-full top-0 text-sm p-none text-center font-light text-[10px] self-center p-[unset] w-4 h-4 right-0" data-gjs-type="block" data-gjs-editable="true">
+                        <span v-html="cartItems.length" class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">0</span>
+                    </div>
+                </div>
+
+            </section>
+        </section>
+        <section id="NDc3MA2187" draggable="true" class="section" data-gjs-type="section">
+            <section id="iaslf-2-2-2" draggable="true" inf-template-id="NTIzNw8449-797" inf-template-name="Main Container" class="h-full container m-auto" data-gjs-type="container">
+                <section id="iycugl-2-2" draggable="true" v-scope="{
+    banners: [{
+            id: 1,
+            eyebrow: 'THE BIGGEST SALE',
+            title: 'A little treat.\nA lot of savings.',
+            description: 'Discover handpicked favorites at prices worth celebrating.',
+            offer: 'UP TO 50% OFF',
+            button: 'Explore the sale',
+            link: '/offers',
+            image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600',
+            theme: 'rose'
+        },
+        {
+            id: 2,
+            eyebrow: 'NEW SEASON, NEW FINDS',
+            title: 'Find something\nwonderful.',
+            description: 'Fresh discoveries and beautiful finds, all in one place.',
+            offer: 'SPECIAL OFFERS',
+            button: 'Discover more',
+            link: '/offers',
+            image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=1600',
+            theme: 'dark'
+        },
+        {
+            id: 3,
+            eyebrow: 'EXCLUSIVE DEALS',
+            title: 'Good finds.\nBetter prices.',
+            description: 'Your next favorite purchase might be closer than you think.',
+            offer: 'LIMITED TIME',
+            button: 'Shop now',
+            link: '/offers',
+            image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1600',
+            theme: 'rose'
+        }
+    ],
+
+    active: 0,
+
+    getSwiper() {
+        const swiper = document.querySelector(`
+            [swiper-wrapper] swiper-container
+        `)?.swiper;
+        return swiper
+    },
+
+    syncCounter() {
+        const swiper = this.getSwiper();
+    },
+
+    prev() {
+        const swiper = this.getSwiper();
+        if (!swiper) return;
+        swiper.slidePrev();
+    },
+
+    next() {
+        const swiper = this.getSwiper();
+        if (!swiper) return;
+        swiper.slideNext();
+    },
+
+    goTo(index) {
+        const swiper = this.getSwiper();
+        if (!swiper) return;
+        swiper.slideToLoop(index);
+    }
+}" swiper-wrapper="" class="w-full min-w-0 py-6 px-2" data-gjs-type="section">
+                    <div id="inv8ff-2-2" draggable="true" class="relative w-full min-w-0" data-gjs-type="block">
+
+                        <swiper-container autoplay="false" navigation="false" pagination="false" effect="slide" id="iqz8sj-2-2" init="true" slides-per-view="1" space-between="0" loop="true" speed="700" autoplay-delay="5000" autoplay-disable-on-interaction="false" ref="slider" @swiperslidechange="syncCounter()" slides="4" resize-observer="true" slides-per-group="1" touch-angle="45" touch-ratio="1" touch-start-prevent-default="true" threshold="5" passive-listeners="true" update-on-images-ready="true" preload-images="true" follow-finger="true" long-swipes-ms="300" long-swipes-ratio="0.5" long-swipes="true" short-swipes="true" simulate-touch="true" resistance-ratio="0.85" resistance="true" allow-touch-move="true" allow-slide-next="true" allow-slide-prev="true" loop-prevents-sliding="true" class="block w-full min-w-0 overflow-hidden rounded-[24px] md:rounded-[32px] md:h-[600px] max-md:h-[500px]" data-gjs-type="slider">
+
+                            <swiper-slide id="i3psxt-2-2" draggable="true" v-for="(banner, index) in banners" :key="banner.id" role="group" aria-label="1 / 1" data-swiper-slide-index="0" v-on:enterview="active = index;" v-view="true" class="swiper-slide-active h-full swiper-slide-next" data-gjs-type="slide">
+
+                                <div id="iq97vs-2-2" draggable="true" class="relative flex min-h-[440px] w-full items-center overflow-hidden bg-stone-950 md:min-h-[520px] lg:min-h-[560px] h-full" data-gjs-type="block">
+
+
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3R5bGU9ImZpbGw6IHJnYmEoMCwwLDAsMC4xNSk7IHRyYW5zZm9ybTogc2NhbGUoMC43NSkiPgogICAgICAgIDxwYXRoIGQ9Ik04LjUgMTMuNWwyLjUgMyAzLjUtNC41IDQuNSA2SDVtMTYgMVY1YTIgMiAwIDAgMC0yLTJINWMtMS4xIDAtMiAuOS0yIDJ2MTRjMCAxLjEuOSAyIDIgMmgxNGMxLjEgMCAyLS45IDItMnoiPjwvcGF0aD4KICAgICAgPC9zdmc+" id="is196m-2-2" draggable="true" :src="banner.image" :alt="banner.title.replace('\n', ' ')" class="absolute inset-0 h-full w-full object-cover object-center no-drop" data-gjs-type="image" data-gjs-void="true">
+
+
+                                    <div id="i10qev-2-2" draggable="true" :class="banner.theme === 'rose'
+              ? 'from-stone-950/90 via-stone-950/60'
+              : 'from-stone-950/85 via-stone-950/50'" class="absolute inset-0 bg-gradient-to-r to-transparent no-drop drop" data-gjs-type="block"></div>
+
+
+                                    <div id="irp0vd-2-2" draggable="true" class="relative z-10 w-full px-7 py-16 md:px-14 md:py-20 lg:px-20" data-gjs-type="block">
+
+                                        <div id="iab4b9-2-2" draggable="true" class="max-w-2xl" data-gjs-type="block">
+
+                                            <div id="icr1mh-2-2" draggable="true" class="mb-6 flex items-center gap-3" data-gjs-type="block">
+                                                <span id="ifk9co-2-2" draggable="true" class="h-[2px] w-8 bg-rose-500 no-drop drop" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span"></span>
+                                                <span id="izmxcb-2-2" draggable="true" class="text-xs font-bold uppercase tracking-[0.2em] text-white/80 md:text-sm" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">
+                                                ${banner.eyebrow}
+                                            </span>
+                                            </div>
+
+                                            <h2 id="i28h7n-2-2" draggable="true" class="whitespace-pre-line text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">
+                                                ${banner.title}
+                                            </h2>
+
+                                            <p id="i0794k-2-2" draggable="true" class="mt-6 max-w-md text-sm leading-relaxed text-white/75 md:text-base lg:text-lg" data-gjs-type="text">
+                                                ${banner.description}
+                                            </p>
+
+                                            <div id="ilvvxt-2-2" draggable="true" class="mt-7 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-md" data-gjs-type="block">
+                                                <span id="i35hli-2-2" draggable="true" class="h-2 w-2 rounded-full bg-rose-500 no-drop drop" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span"></span>
+                                                <span id="iau299-2-2" draggable="true" class="text-xs font-bold tracking-wider text-white md:text-sm" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">
+                                                ${banner.offer}
+                                            </span>
+                                            </div>
+
+                                            <div id="ipf5xv-2-2" draggable="true" class="mt-9" data-gjs-type="block">
+                                                <a id="is48qi-2-2" v-bind:href="'#' + banner.link" v-on:click.prevent="navigo.navigate(banner.link)" class="inline-flex items-center gap-4 rounded-xl bg-rose-600 px-7 text-sm font-bold text-white shadow-xl shadow-rose-950/20 transition-all duration-300 hover:gap-6 hover:bg-rose-700 py-2" data-gjs-type="link">${banner.button}<span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">→</span></a>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div id="iqhpf4-2-2" draggable="true" class="pointer-events-none absolute bottom-10 right-12 hidden select-none text-8xl font-black text-white/20 lg:block" data-gjs-type="block">
+                                        0${index + 1}
+                                    </div>
+
+                                </div>
+
+                            </swiper-slide>
+
+                        </swiper-container>
+
+
+                        <div id="inwpck-2-2" draggable="true" class="absolute bottom-6 right-5 z-20 flex items-center gap-3 md:bottom-10 md:right-12" data-gjs-type="block">
+
+                            <button id="ijgf7m-2-2" draggable="true" type="button" @click="prev()" aria-label="Previous slide" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-md transition-all duration-300 hover:border-rose-600 hover:bg-rose-600 md:h-12 md:w-12" data-gjs-tagName="button" data-gjs-type="default" data-gjs-tagname="button">
+                            <svg id="iy954r-2-2" draggable="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="h-5 w-5 no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="iqif8t-2-2" draggable="true" d="m15 18-6-6 6-6" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /></svg>
+                        </button>
+
+                            <button id="iow8kt-2-2" draggable="true" type="button" @click="next()" aria-label="Next slide" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-md transition-all duration-300 hover:border-rose-600 hover:bg-rose-600 md:h-12 md:w-12" data-gjs-tagName="button" data-gjs-type="default" data-gjs-tagname="button">
+                            <svg id="ijjqtc-2-2" draggable="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="h-5 w-5 no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="ix5yu7-2-2" draggable="true" d="m9 18 6-6-6-6" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /></svg>
+                        </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="i3urm8-2-2" draggable="true" class="mt-5 flex w-full items-center justify-between px-1" data-gjs-type="block">
+
+                        <div id="irk1kb-2-2" draggable="true" class="flex items-center gap-2" data-gjs-type="block">
+                            <button id="ikr3cy-2-2" draggable="true" v-for="(banner, index) in banners" :key="banner.id" type="button" @click="goTo(index)" :aria-label="'Go to slide ' + (index + 1)" :aria-current="active === index ? 'true' : 'false'" :class="active === index ? 'w-9 bg-rose-600' : 'w-3 bg-stone-300 hover:bg-rose-300'" class="h-1.5 rounded-full transition-all duration-300 drop w-3 bg-rose-300 no-drop" data-gjs-tagName="button" data-gjs-type="default" data-gjs-tagname="button"></button>
+                        </div>
+
+                        <div id="i0d99w-2-2" draggable="true" class="flex items-center gap-2 text-sm font-semibold" data-gjs-type="block">
+                            <span id="i12lra-2-2" draggable="true" class="tabular-nums text-rose-600" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">
+                            ${String(active + 1).padStart(2, '0')}
+                        </span>
+                            <span id="in40ld-2-2" draggable="true" class="text-stone-300" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">/</span>
+                            <span id="icj9qs-2-2" draggable="true" class="tabular-nums text-stone-400" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">
+                            ${String(banners.length).padStart(2, '0')}
+                        </span>
+                        </div>
+
+                    </div>
+
+                </section>
+            </section>
+        </section>
+        <section id="ijtezq-2-2-2" draggable="true" class="section p-10" data-gjs-type="section" data-gjs-custom-name="Products">
+            <section id="ieeujq-2-2-2" draggable="true" inf-template-id="NTIzNw8449-797" inf-template-name="Main Container" class="h-full container m-auto overflow-hidden rounded-xl" data-gjs-type="container">
+                <section id="i7p9cj-2" draggable="true" v-scope="{
+    products: /**  @type{typeof SafkaProducts.products}*/ ([]),
+
+    // async getProducts() {
+    //     const res = await fetch(`${safka_base_url}/products?size=500`, {
+    //         headers: {
+    //             'api-safka-key': api_safka_key
+    //         }
+    //     });
+
+    //     const products = /** @type {typeof SafkaProducts} */ (await (await res.json()));
+
+    //     this.products = products;
+    //     console.log('products', products);
+    //     return products
+    // },
+    testFncoo2: () => {
+        console.log(&quot;haha test   &quot;);
+
+    }
+}" v-effect="(async () => {
+    try {
+        const productsRes = await getSafkaProducts({
+            page: 1,
+            limit: 20,
+        });
+        if (productsRes.success) {
+            products = productsRes.products;
+            console.log('profuvyd trd', productsRes)
+        }
+    } catch (error) {
+        console.error(error, 'error in this el:', );
+        throw new Error({
+            message: error.message,
+            stack: error.stack
+        });
+    }
+})()" class="relative w-full overflow-hidden bg-white py-20 md:py-28" data-gjs-type="section">
+
+                    <div id="ir6uo7-2" draggable="true" v-auto-animate="true" class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12" data-gjs-type="block">
+
+
+                        <div id="ibtx7j-2" draggable="true" class="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-gjs-type="block">
+                            <div id="i6u79g-2" draggable="true" class="max-w-2xl" data-gjs-type="block">
+                                <span id="iyco3l-2" draggable="true" class="inline-flex items-center gap-2 rounded-full bg-rose-50 px-4 py-2 text-xs font-bold uppercase tracking-widest text-rose-600" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span">
+                                <span id="igor55-2" draggable="true" class="h-2 w-2 rounded-full bg-rose-600 drop no-drop" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span"></span>
+                                WORTH DISCOVERING
+                                </span>
+
+                                <h2 id="it8zgz-2" draggable="true" class="mt-5 text-3xl font-extrabold tracking-tight text-stone-950 sm:text-4xl lg:text-5xl" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">
+                                    Popular
+                                    <span id="inn9gi-2" draggable="true" class="text-rose-600" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Picks.</span>
+                                </h2>
+
+                                <p id="igogok-2" draggable="true" class="mt-4 max-w-xl text-base leading-8 text-stone-500" data-gjs-type="text">
+                                    A few interesting finds we've gathered for you. Take a look and discover something
+                                    you
+                                    love.
+                                </p>
+                            </div>
+
+                            <a id="ihskxs-2" draggable="true" v-on:click.prevent="navigo.navigate('/shop')" class="group inline-flex shrink-0 items-center gap-3 self-start rounded-full border border-stone-200 px-6 py-3 text-sm font-bold text-stone-900 transition-all hover:border-rose-600 hover:bg-rose-600 hover:text-white sm:self-auto" data-gjs-type="link">
+                                Explore all
+                                <svg id="if0et3-2" draggable="true" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="transition-transform group-hover:translate-x-1 no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="inei4e-2" draggable="true" d="M5 12h14" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path id="ia5m5l-2" draggable="true" d="m12 5 7 7-7 7" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /></svg>
+                            </a>
+                        </div>
+
+
+                        <div id="i6tnbl-2" draggable="true" v-if="products.length" v-auto-animate="true" class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" data-gjs-type="block">
+                            <div id="ioesbi-2" draggable="true" v-for="(product , index) in products" :key="product.id" v-scope="{
+showProperties:false
+}" v-auto-animate="true" class="group min-w-0 flex flex-col relative rounded-xl overflow-hidden bg-rose-50 p-2" data-gjs-type="block" data-gjs-custom-name="Product">
+
+
+                                <a id="i3kv3ri-2" draggable="true" v-on:click.prevent="navigo.navigate(`product/${product._id}`)" class="relative mb-4 block aspect-[4/5] overflow-hidden rounded-2xl bg-stone-100 sm:rounded-3xl" data-gjs-type="link">
+
+                                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3R5bGU9ImZpbGw6IHJnYmEoMCwwLDAsMC4xNSk7IHRyYW5zZm9ybTogc2NhbGUoMC43NSkiPgogICAgICAgIDxwYXRoIGQ9Ik04LjUgMTMuNWwyLjUgMyAzLjUtNC41IDQuNSA2SDVtMTYgMVY1YTIgMiAwIDAgMC0yLTJINWMtMS4xIDAtMiAuOS0yIDJ2MTRjMCAxLjEuOSAyIDIgMmgxNGMxLjEgMCAyLS45IDItMnoiPjwvcGF0aD4KICAgICAgPC9zdmc+" id="ii375an-2" draggable="true" :src="product.image" :alt="product.name" v-bind:src="product.image" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 no-drop" data-gjs-type="image" data-gjs-void="true">
+
+                                    <span id="i06v8mu-2" draggable="true" v-if="product.discount" v-text="product.discount" class="absolute left-3 top-3 rounded-full bg-rose-600 px-3 py-1.5 text-[10px] font-extrabold tracking-wide text-white sm:left-4 sm:top-4 sm:text-xs drop no-drop" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span"></span>
+
+                                    <span id="iuxqywm-2" draggable="true" class="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-stone-950 shadow-md transition-all duration-300 group-hover:bg-rose-600 group-hover:text-white sm:bottom-4 sm:right-4 sm:h-12 sm:w-12" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span">
+                                    <svg id="i9xrkki-2" draggable="true" xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="iecunpb-2" draggable="true" d="M7 17 17 7" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path id="iur1xc8-2" draggable="true" d="M7 7h10v10" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /></svg>
+                                </span>
+                                </a>
+
+
+                                <div id="ipr8for-2" draggable="true" v-scope="{
+    openProductProps : false,
+}" v-auto-animate="true" class="space-y-2 px-1 flex flex-col" data-gjs-type="block">
+                                    <h3 id="itrhoci-2" draggable="true" v-bind:dir="getTextDir(product.name)" content-lang="javascript" class="truncate text-sm font-bold text-stone-950 transition-colors group-hover:text-rose-600 sm:text-base text-center" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">
+                                        ${product.name}</h3>
+
+
+
+
+                                    <p content-lang="javascript" class="p-10 text-center" data-gjs-type="text">${product.properties[0].my_sale_price} EGP</p><button v-on:click.prevent="if(product.properties.length === 1){
+    addToCart(product.properties[0]._id , product.properties[0].my_sale_price , product._id , product)
+}else if (product.properties.length > 1){
+    showProperties = true;
+}" content-lang="javascript" interaction-instance-id="NTEzMA6274-9776211" main-interaction-id="iNNNTI1NQ7313-3914479" v-on:click="addClickClass(`${(()=>{
+                    const uuid = crypto.randomUUID();
+                      $el.setAttribute('inf-interaction-loop-id', uuid);
+                      return `[inf-interaction-loop-id=&quot;${uuid}&quot;]`
+                    })()}`,`click`)" motion-id="mtNTA0Mw240973" class="p-10 w-full rounded-xl bg-rose-600 text-white cursor-pointer" data-gjs-type="button">Add to cart</button>
+                                    <section v-if="showProperties" hide="true" v-auto-animate="true" class="section flex flex-col gap-2 absolute top-0 w-full h-full bg-rose-50/40 backdrop-blur-sm left-0 p-2 rounded-xl overflow-y-auto" data-gjs-type="section" data-gjs-custom-name="Add Properties">
+                                        
+                                    <section class="h-full overflow-y-auto flex gap-2 flex-col" data-gjs-type="section"><div content-lang="javascript" v-for="(property , x) in product.properties" class="inf-block w-full flex justify-between gap-2 p-2 rounded-lg bg-rose-100 flex-col border-2 border-rose-600 h-fit" data-gjs-type="block">
+                                            <h1 content-lang="javascript" id="NTMyNw10304" class="p-10 text-center self-center rounded-full bg-white" data-gjs-tagName="h1" data-gjs-type="heading" data-gjs-tagname="h1">${property.key}</h1><div id="NTQwNg6201" class="inf-block p-10 w-full items-center justify-between" data-gjs-type="block"><button v-on:click.prevent="addToCart(property._id , property.my_sale_price , product._id , product)" interaction-instance-id="NTQ0OQ14491-1734214" main-interaction-id="iNNNTI1NQ7313-3914479" v-on:click="addClickClass(`${(()=>{
+                    const uuid = crypto.randomUUID();
+                      $el.setAttribute('inf-interaction-loop-id', uuid);
+                      return `[inf-interaction-loop-id=&quot;${uuid}&quot;]`
+                    })()}`,`click`)" class="rounded-full bg-rose-600 text-white w-7 h-7 cursor-pointer" data-gjs-type="button">+</button><h1 content-lang="javascript" class="p-10 text-ellipsis overflow-hidden text-center text-nowrap bg-white rounded-xl text-rose-600" data-gjs-tagName="h1" data-gjs-type="heading" data-gjs-tagname="h1">${property.my_sale_price} EGP</h1></div>
+                                            
+                                        </div></section><button v-on:click="addClickClass($el , 'click')
+showProperties = false" class="p-10 rounded-xl text-white bg-rose-600 cursor-pointer" data-gjs-type="button">Close</button></section>
+                                    <div id="iud9l1r-2" draggable="true" class="flex flex-wrap items-center gap-2 pt-1" data-gjs-type="block">
+                                        <span id="in7ej4k-2" draggable="true" v-text="product.price" class="text-sm font-extrabold text-stone-950 sm:text-base drop no-drop" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span"></span>
+                                        <span id="i7211vv-2" draggable="true" v-if="product.oldPrice" v-text="product.oldPrice" class="text-xs text-stone-400 line-through drop no-drop" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        
+                        <section v-if="!products.length" class="section" data-gjs-type="section"><section inf-symbol-id="NTEyMQ12355-26" inf-class-name="inf-NTEyMQ12355-26" class="section p-10 flex justify-center items-center inf-NTEyMQ12355-26" data-gjs-type="section"><div inf-class-name="inf-NTE4MQ15227" class="inf-block p-10 drop w-[60px] h-[60px] rounded-full no-drop border-[3px] border-rose-600 border-b-transparent animate-spin inf-NTE4MQ15227" data-gjs-type="block"></div></section></section><p id="ihphslf-2" draggable="true" class="mt-10 text-center text-xs leading-6 text-stone-400" data-gjs-type="text">
+                            Product prices and availability are subject to change on the seller's website.
+                        </p>
+
+                    </div>
+                </section>
+            </section>
+        </section>
+        <section id="ijtezq-2-3" draggable="true" class="section p-10" data-gjs-type="section">
+            <section id="ieeujq-2-3" draggable="true" inf-template-id="NTIzNw8449-797" inf-template-name="Main Container" class="h-full container m-auto overflow-hidden rounded-xl" data-gjs-type="container">
+                <section id="ivvgss-2" draggable="true" class="relative w-full overflow-hidden bg-rose-50 py-20 md:py-28" data-gjs-type="section">
+                    <div id="iqgjul-2" draggable="true" class="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-rose-100/70 blur-3xl no-drop drop" data-gjs-type="block"></div>
+                    <div id="iszxgk-2" draggable="true" class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-white/80 blur-3xl no-drop drop" data-gjs-type="block"></div>
+
+                    <div id="i001fk-2" draggable="true" class="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-12" data-gjs-type="block">
+
+
+                        <div id="i6tlxr-2" draggable="true" class="mx-auto mb-16 max-w-2xl text-center" data-gjs-type="block">
+                            <span id="itziwl-2" draggable="true" class="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-rose-600" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span">
+                            <span id="i0zypi-2" draggable="true" class="h-2 w-2 rounded-full bg-rose-600 drop no-drop" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span"></span>
+                            SIMPLE BY DESIGN
+                            </span>
+
+                            <h2 id="i1qqi2-2" draggable="true" class="mt-6 text-3xl font-extrabold tracking-tight text-stone-950 sm:text-4xl lg:text-5xl" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">
+                                Good finds.
+                                <span id="ixw0rk-2" draggable="true" class="text-rose-600" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Made simple.</span>
+                            </h2>
+
+                            <p id="ir2pw6-2" draggable="true" class="mt-5 text-base leading-8 text-stone-500 sm:text-lg" data-gjs-type="text">
+                                Finding something you love shouldn't be complicated. Here's how shopping with Fatem
+                                works.
+                            </p>
+                        </div>
+
+
+                        <div id="i5a91r-2" draggable="true" class="relative grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8" data-gjs-type="block">
+
+
+                            <div id="i4ohe5-2" draggable="true" class="pointer-events-none absolute left-[20%] right-[20%] top-12 hidden border-t-2 border-dashed border-rose-200 md:block no-drop drop" data-gjs-type="block"></div>
+
+
+                            <div id="i45zah-2" draggable="true" class="group relative rounded-3xl border border-rose-100 bg-white p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-rose-900/5" data-gjs-type="block">
+                                <div id="ix3sbl-2" draggable="true" class="relative mx-auto mb-7 flex h-24 w-24 items-center justify-center rounded-[2rem] bg-rose-50 text-rose-600 transition-colors duration-300 group-hover:bg-rose-600 group-hover:text-white" data-gjs-type="block">
+                                    <svg id="io43ji-2" draggable="true" xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><circle id="ijpa7k-2" draggable="true" cx="11" cy="11" r="8" ratiodefault":true}"="" data-gjs-tagName="circle" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="circle">
+                                        </circle><path id="ivuiu3-2" draggable="true" d="m21 21-4.35-4.35" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path></svg>
+                                    <span id="i6qlee-2" draggable="true" class="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full border-4 border-white bg-rose-600 text-xs font-bold text-white" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">01</span>
+                                </div>
+
+                                <h3 id="itqdsm-2" draggable="true" class="text-xl font-bold text-stone-950" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">Discover Your
+                                    Finds</h3>
+                                <p id="irr5r6-2" draggable="true" class="mt-3 text-sm leading-7 text-stone-500" data-gjs-type="text">
+                                    Explore a selection of interesting products and offers, all in one convenient place.
+                                </p>
+                            </div>
+
+
+                            <div id="ic7lby-2" draggable="true" class="group relative rounded-3xl border border-rose-100 bg-white p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-rose-900/5" data-gjs-type="block">
+                                <div id="ioy5go-2" draggable="true" class="relative mx-auto mb-7 flex h-24 w-24 items-center justify-center rounded-[2rem] bg-rose-50 text-rose-600 transition-colors duration-300 group-hover:bg-rose-600 group-hover:text-white" data-gjs-type="block">
+                                    <svg id="i6vt9z-2" draggable="true" xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="i2pf4o-2" draggable="true" d="M7 7h10l1 13H6L7 7Z" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path><path id="io8kq9-2" draggable="true" d="M9 7a3 3 0 0 1 6 0" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path><path id="iyj6eg-2" draggable="true" d="m9.5 13 1.7 1.7 3.5-3.5" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path></svg>
+                                    <span id="i9z2qx-2" draggable="true" class="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full border-4 border-white bg-rose-600 text-xs font-bold text-white" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">02</span>
+                                </div>
+
+                                <h3 id="iuyprv-2" draggable="true" class="text-xl font-bold text-stone-950" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">Explore the
+                                    Details</h3>
+                                <p id="iv7ke2-2" draggable="true" class="mt-3 text-sm leading-7 text-stone-500" data-gjs-type="text">
+                                    Check out the product information, available offers, and details before making your
+                                    choice.
+                                </p>
+                            </div>
+
+
+                            <div id="igmw2k-2" draggable="true" class="group relative rounded-3xl border border-rose-100 bg-white p-8 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-rose-900/5" data-gjs-type="block">
+                                <div id="ig99i4-2" draggable="true" class="relative mx-auto mb-7 flex h-24 w-24 items-center justify-center rounded-[2rem] bg-rose-50 text-rose-600 transition-colors duration-300 group-hover:bg-rose-600 group-hover:text-white" data-gjs-type="block">
+                                    <svg id="inkdx4-2" draggable="true" xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="ig1r4i-2" draggable="true" d="M9 12h6" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path id="itywkq-2" draggable="true" d="m12 9 3 3-3 3" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path id="i2grli-2" draggable="true" d="M20 12a8 8 0 1 1-2.34-5.66" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path><path id="iomcri-2" draggable="true" d="M20 4v4h-4" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /></svg>
+                                    <span id="iiikoj-2" draggable="true" class="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full border-4 border-white bg-rose-600 text-xs font-bold text-white" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">03</span>
+                                </div>
+
+                                <h3 id="iugzn8-2" draggable="true" class="text-xl font-bold text-stone-950" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">Continue to the
+                                    Seller</h3>
+                                <p id="ibo29i-2" draggable="true" class="mt-3 text-sm leading-7 text-stone-500" data-gjs-type="text">
+                                    Found something you like? Follow the link to the seller's website to complete your
+                                    purchase.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div id="iy690h-2" draggable="true" class="mt-12 flex flex-col items-center justify-center gap-3 text-center sm:flex-row" data-gjs-type="block">
+                            <span id="inq7dw-2" draggable="true" class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-rose-600" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span">
+                            <svg id="iyed5f-2" draggable="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="ik1d6r-2" draggable="true" d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path id="icsgnb-2" draggable="true" d="m9 12 2 2 4-4" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /></svg>
+                        </span>
+                            <p id="i5uumh-2" draggable="true" class="text-sm text-stone-500" data-gjs-type="text">
+                                Purchases are completed through the respective seller's website.
+                            </p>
+                        </div>
+
+                    </div>
+                </section>
+            </section>
+        </section>
+        <section id="ijtezq-3" draggable="true" class="section p-10" data-gjs-type="section">
+            <section id="ieeujq-3" draggable="true" inf-template-id="NTIzNw8449-797" inf-template-name="Main Container" class="h-full container m-auto overflow-hidden rounded-xl" data-gjs-type="container">
+                <section id="iczl34-2" draggable="true" class="relative w-full overflow-hidden py-20 md:py-28 bg-white" data-gjs-type="section">
+
+
+                    <div id="iizl7d-2" draggable="true" class="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-rose-50 blur-3xl no-drop drop" data-gjs-type="block"></div>
+                    <div id="inaefs-2" draggable="true" class="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-rose-50 blur-3xl no-drop drop" data-gjs-type="block"></div>
+
+                    <div id="iemcok-2" draggable="true" class="relative mx-auto w-full max-w-7xl px-5 md:px-8" data-gjs-type="block">
+
+
+                        <div id="igokd1-2" draggable="true" class="mx-auto mb-14 max-w-2xl text-center md:mb-16" data-gjs-type="block">
+
+                            <div id="igvixu-2" draggable="true" class="mb-5 inline-flex items-center gap-2 rounded-full border border-rose-100 bg-rose-50 px-4 py-2" data-gjs-type="block">
+                                <span id="irad95-2" draggable="true" class="h-2 w-2 rounded-full bg-rose-600 no-drop drop" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span"></span>
+                                <span id="iliyyf-2" draggable="true" class="text-xs font-bold uppercase tracking-[0.16em] text-rose-700" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">
+                                THE FATEM EXPERIENCE
+                            </span>
+                            </div>
+
+                            <h2 id="iailsy-2" draggable="true" class="text-3xl font-black leading-tight tracking-tight text-stone-950 sm:text-4xl md:text-5xl" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">
+                                Shopping made
+                                <span id="i60rv4-2" draggable="true" class="text-rose-600" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">more delightful.</span>
+                            </h2>
+
+                            <p id="inwn73-2" draggable="true" class="mx-auto mt-5 max-w-xl text-sm leading-7 text-stone-500 md:text-base" data-gjs-type="text">
+                                Discover exciting finds, explore great offers, and enjoy a simpler way to find things
+                                you'll
+                                love.
+                            </p>
+
+                        </div>
+
+
+                        <div id="izmknj-2" draggable="true" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-gjs-type="block">
+
+
+                            <div id="izikcs-2" draggable="true" class="group relative overflow-hidden rounded-3xl border border-stone-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-xl hover:shadow-rose-100/50" data-gjs-type="block">
+
+                                <div id="ion6p6-2" draggable="true" class="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 transition-all duration-300 group-hover:bg-rose-600 group-hover:text-white" data-gjs-type="block">
+                                    <svg id="ivemzu-2" draggable="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="h-7 w-7 no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="i2t4xh-2" draggable="true" d="m12 3 2.5 5.1 5.6.8-4.05 3.95.96 5.57L12 15.8l-5.01 2.62.96-5.57L3.9 8.9l5.6-.8L12 3Z" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path><path id="imivxc-2" draggable="true" d="m17 14 1.5 3 3.5.5-2.5 2.4.6 3.1-3.1-1.6" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /></svg>
+                                </div>
+
+                                <h3 id="iv3sdx-2" draggable="true" class="text-lg font-extrabold text-stone-950" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">
+                                    Handpicked Finds
+                                </h3>
+
+                                <p id="ikf42q-2" draggable="true" class="mt-3 text-sm leading-7 text-stone-500" data-gjs-type="text">
+                                    Explore interesting discoveries and products worth adding to your wishlist.
+                                </p>
+
+                                <div id="ifkffi-2" draggable="true" class="mt-7 flex items-center gap-2 text-xs font-bold text-rose-600" data-gjs-type="block">
+                                    <span id="ie5gwy-2" draggable="true" class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">DISCOVER MORE</span>
+                                    <span id="icyknf-2" draggable="true" class="transition-transform duration-300 group-hover:translate-x-1" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">→</span>
+                                </div>
+
+                            </div>
+
+
+                            <div id="iin27q-2" draggable="true" class="group relative overflow-hidden rounded-3xl border border-stone-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-xl hover:shadow-rose-100/50" data-gjs-type="block">
+
+                                <div id="in7orf-2" draggable="true" class="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 transition-all duration-300 group-hover:bg-rose-600 group-hover:text-white" data-gjs-type="block">
+                                    <svg id="igpaom-2" draggable="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="h-7 w-7 no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="ibcwdd-2" draggable="true" d="M12 3 4.5 6v5.5c0 4.8 3.2 8.1 7.5 9.5 4.3-1.4 7.5-4.7 7.5-9.5V6L12 3Z" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path><path id="i86han-2" draggable="true" d="m8.5 12 2.3 2.3 4.7-4.7" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path></svg>
+                                </div>
+
+                                <h3 id="ih0m3h-2" draggable="true" class="text-lg font-extrabold text-stone-950" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">
+                                    Explore with Confidence
+                                </h3>
+
+                                <p id="ir3p4j-2" draggable="true" class="mt-3 text-sm leading-7 text-stone-500" data-gjs-type="text">
+                                    Find products through our affiliate shopping partners and explore their offers.
+                                </p>
+
+                                <div id="ijflas-2" draggable="true" class="mt-7 flex items-center gap-2 text-xs font-bold text-rose-600" data-gjs-type="block">
+                                    <span id="iedeh3-2" draggable="true" class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">SHOP WITH EASE</span>
+                                    <span id="izm8ch-2" draggable="true" class="transition-transform duration-300 group-hover:translate-x-1" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">→</span>
+                                </div>
+
+                            </div>
+
+
+                            <div id="i71alf-2" draggable="true" class="group relative overflow-hidden rounded-3xl border border-stone-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-xl hover:shadow-rose-100/50" data-gjs-type="block">
+
+                                <div id="iu158h-2" draggable="true" class="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 transition-all duration-300 group-hover:bg-rose-600 group-hover:text-white" data-gjs-type="block">
+                                    <svg id="iyfuhx-2" draggable="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="h-7 w-7 no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="ig0kda-2" draggable="true" d="M12 2v20" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path id="i0m6jg-2" draggable="true" d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path></svg>
+                                </div>
+
+                                <h3 id="i8zbcg-2" draggable="true" class="text-lg font-extrabold text-stone-950" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">
+                                    Offers Worth Exploring
+                                </h3>
+
+                                <p id="is4uaj-2" draggable="true" class="mt-3 text-sm leading-7 text-stone-500" data-gjs-type="text">
+                                    Discover special promotions and attractive deals from different shopping partners.
+                                </p>
+
+                                <div id="i86qsl-2" draggable="true" class="mt-7 flex items-center gap-2 text-xs font-bold text-rose-600" data-gjs-type="block">
+                                    <span id="i1evet-2" draggable="true" class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">FIND GREAT OFFERS</span>
+                                    <span id="izg8pa-2" draggable="true" class="transition-transform duration-300 group-hover:translate-x-1" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">→</span>
+                                </div>
+
+                            </div>
+
+
+                            <div id="i4d11t-2" draggable="true" class="group relative overflow-hidden rounded-3xl border border-stone-100 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-xl hover:shadow-rose-100/50" data-gjs-type="block">
+
+                                <div id="ielzpf-2" draggable="true" class="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 transition-all duration-300 group-hover:bg-rose-600 group-hover:text-white" data-gjs-type="block">
+                                    <svg id="iznydg-2" draggable="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="h-7 w-7 no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="iw3bso-2" draggable="true" d="M3 7h18" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path id="ihodb9-2" draggable="true" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path><path id="iuyaep-2" draggable="true" d="m8 12 2.5 2.5L16 9" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path">
+                                        </path></svg>
+                                </div>
+
+                                <h3 id="i1ubam-2" draggable="true" class="text-lg font-extrabold text-stone-950" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">
+                                    Simple Discovery
+                                </h3>
+
+                                <p id="iudgqj-2" draggable="true" class="mt-3 text-sm leading-7 text-stone-500" data-gjs-type="text">
+                                    Spend less time searching and more time discovering things you genuinely enjoy.
+                                </p>
+
+                                <div id="i881jx-2" draggable="true" class="mt-7 flex items-center gap-2 text-xs font-bold text-rose-600" data-gjs-type="block">
+                                    <span id="i56ge5-2" draggable="true" class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">START EXPLORING</span>
+                                    <span id="ia2cbm-2" draggable="true" class="transition-transform duration-300 group-hover:translate-x-1" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">→</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div id="ip1vff-2" draggable="true" class="mt-12 flex flex-col items-center justify-center gap-3 text-center sm:flex-row" data-gjs-type="block">
+                            <span id="ixcc0g-2" draggable="true" class="flex h-8 w-8 items-center justify-center rounded-full bg-rose-50 text-rose-600" data-gjs-tagName="span" data-gjs-type="default" data-gjs-tagname="span">
+                            <svg id="i6yq9e-2" draggable="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ratiodefault":true}"="" class="h-4 w-4 no-drop" data-gjs-type="svg" data-gjs-droppable="false" data-gjs-resizable="{"><path id="iz5zko-2" draggable="true" d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /><path id="i5d8sf-2" draggable="true" d="m9 12 2 2 4-4" ratiodefault":true}"="" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{" data-gjs-tagname="path" /></svg>
+                        </span>
+                            <p id="itzenr-2" draggable="true" class="text-xs leading-6 text-stone-500" data-gjs-type="text">
+                                Some links may earn Fatem a commission at no extra cost to you.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </section>
+            </section>
+        </section>
+    </section><section id="single-product-page" v-scope="{
+    product: /** @type {typeof SingleProduct.product} */ (null),
+    selectedVariant: null,
+    quantity: 1,
+    activeImage: 0,
+    images: [],
+    loading: false,
+    mediaImages : [],
+    mediaVideos : []
+}" v-if="routeName?.url?.startsWith?.('product/')" hide="false" v-effect="(async () => {
+    try {
+        console.log('product id from single product', singleProduct.id)
+        const productRes = await getSafkaProducts({
+            id: singleProduct.id
+        });
+
+        if (productRes.success) {
+            // singleProduct = {
+            //     ...singleProduct,
+            //     product_meta: productRes.product
+            // }
+            console.log('success get product :', productRes)
+            product = productRes.product;
+            images = productRes.product.images;
+            const mediaImagesAndVideos = await getGoogleDriveMedia(product.media_url, google_api_key);
+            console.log(mediaImagesAndVideos, 'mediaImagesAndVideos')
+            if (mediaImagesAndVideos){
+                mediaImages = mediaImagesAndVideos.filter(item=>item.type.toLowerCase() === 'image')
+                mediaVideos = mediaImagesAndVideos.filter(item=>item.type.toLowerCase() === 'video')
+            }
+        }
+
+    } catch (error) {
+        console.error(error, 'error in this el:', $el);
+        throw new Error({
+            message: error.message,
+            stack: error.stack
+        });
+    }
+})()" v-auto-animate="true" inf-class-name="infcls-NTA1NQ5486-692-317" class="overflow-y-auto bg-rose-50 px-4 py-8 no-drop md:px-8 h-screen infcls-NTA1NQ5486-692-317" data-gjs-type="section" data-gjs-custom-name="Single product">
+  <div v-if="product" class="product-page mx-auto max-w-7xl" data-gjs-type="block">
+    <div class="product-header grid gap-8 lg:grid-cols-2" data-gjs-type="block">
+      <div v-auto-animate="true" class="product-image-gallery sticky top-9 flex flex-col gap-3" data-gjs-type="block" data-gjs-custom-name="left">
+        <section id="NTY1Mg3366" class="section flex flex-col relative" data-gjs-type="section"><swiper-container autoplay="{&quot;delay&quot;:&quot;1498&quot;}" navigation="{&quot;prevEl&quot;:&quot;.prev&quot;,&quot;nextEl&quot;:&quot;.next&quot;,&quot;navigationDisabledClass&quot;:&quot;opacity-[.7]&quot;}" pagination="{&quot;paginationDisabledClass&quot;:&quot;bg-green-900&quot;,&quot;dynamicBullets&quot;:true,&quot;clickable&quot;:true,&quot;type&quot;:&quot;bullets&quot;}" effect="slide" pagination-clickable="" slides-per-view="1" space-between="0" loop="true" speed="300" ref="swiper" slides="4" resize-observer="" slides-per-group="1" touch-angle="45" touch-ratio="1" touch-start-prevent-default="" threshold="5" passive-listeners="" update-on-images-ready="" preload-images="" follow-finger="" long-swipes-ms="300" long-swipes-ratio="0.5" long-swipes="" short-swipes="" simulate-touch="" resistance-ratio="0.85" resistance="" allow-touch-move="" allow-slide-next="" allow-slide-prev="" loop-prevents-sliding="" v-ref="gallary" watch-slides-progress="true" observer="false" lazy="false" keyboard="false" v-effect="const swiper = $el?.swiper;
+
+// swiper?.on(&quot;slideChange&quot;, (swiper) => {
+//     console.log(&quot;Active index:&quot;, swiper.activeIndex);
+//     activeImage = swiper.activeIndex
+// });
+
+// swiper?.on(&quot;realIndexChange&quot;, (swiper) => {
+//     console.log(&quot;Active index:&quot;, swiper.activeIndex);
+//     activeImage = swiper.activeIndex
+// });
+
+$gallary?.addEventListener(&quot;swiperslidechange&quot;, (event) => {
+  const [swiper] = event.detail;
+
+  console.log(&quot;Active index:&quot;, swiper.realIndex);
+  activeImage = swiper.realIndex
+});" class="product-swiper rounded-2xl overflow-hidden w-full product-gallary" data-gjs-type="slider">
+          <swiper-slide v-for="(image, index) in images" v-bind:key="index" v-view="true" v-on:enterview="console.log('slide index' , index);
+activeImage = index;" class="flex items-center justify-center rounded-xl overflow-hidden" data-gjs-type="slide">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3R5bGU9ImZpbGw6IHJnYmEoMCwwLDAsMC4xNSk7IHRyYW5zZm9ybTogc2NhbGUoMC43NSkiPgogICAgICAgIDxwYXRoIGQ9Ik04LjUgMTMuNWwyLjUgMyAzLjUtNC41IDQuNSA2SDVtMTYgMVY1YTIgMiAwIDAgMC0yLTJINWMtMS4xIDAtMiAuOS0yIDJ2MTRjMCAxLjEuOSAyIDIgMmgxNGMxLjEgMCAyLS45IDItMnoiPjwvcGF0aD4KICAgICAgPC9zdmc+" v-bind:src="image" v-bind:alt="product.name + ' ' + (index + 1)" loading="lazy" class="w-full overflow-hidden rounded-xl object-cover aspect-square" data-gjs-type="image" data-gjs-void="true">
+          </swiper-slide>
+        </swiper-container><section id="NTA4MA14278" class="section p-10 absolute z-20 bottom-0 left-0 flex gap-2 h-full justify-between items-center hidden" data-gjs-type="section"><button id="ih3ii4" hide="false" class="w-8 h-8 rounded-full bg-white prev cursor-pointer" data-gjs-type="button" data-gjs-droppable="true"><infinitely-svg id="iyg5wb" choose-svg="./assets/arrow-sm-left-svgrepo-com.svg" data-gjs-type="inf-svg"><svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink" data-gjs-type="svg" data-gjs-draggable="false" data-gjs-droppable="false" data-gjs-resizable="{&quot;ratioDefault&quot;:true}" data-gjs-layerable="false" data-gjs-selectable="false" data-gjs-hoverable="false"><path d="M6 12H18M6 12L11 7M6 12L11 17" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{&quot;ratioDefault&quot;:true}" data-gjs-tagname="path" /></svg></infinitely-svg></button><button class="next w-8 h-8 flex items-center justify-center rounded-full bg-rose-600 text-white cursor-pointer" data-gjs-type="button" data-gjs-droppable="true"><infinitely-svg id="i15lqk" choose-svg="./assets/arrow-sm-right-svgrepo-com.svg" class="[&_path]:fill-white [&_path]:stroke-white" data-gjs-type="inf-svg"><svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink" data-gjs-type="svg" data-gjs-draggable="false" data-gjs-droppable="false" data-gjs-resizable="{&quot;ratioDefault&quot;:true}" data-gjs-layerable="false" data-gjs-selectable="false" data-gjs-hoverable="false"><path d="M6 12H18M18 12L13 7M18 12L13 17" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-gjs-tagName="path" data-gjs-type="svg-in" data-gjs-droppable="false" data-gjs-resizable="{&quot;ratioDefault&quot;:true}" data-gjs-tagname="path" /></svg></infinitely-svg></button></section></section>
+        <section class="section flex gap-2 flex-wrap max-w-full" data-gjs-type="section"><div v-on:click="$gallary?.swiper?.slideTo(i, 300);
+activeImage = i;" v-for="(gImage , i) in images" class="inf-block" data-gjs-type="block"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3R5bGU9ImZpbGw6IHJnYmEoMCwwLDAsMC4xNSk7IHRyYW5zZm9ybTogc2NhbGUoMC43NSkiPgogICAgICAgIDxwYXRoIGQ9Ik04LjUgMTMuNWwyLjUgMyAzLjUtNC41IDQuNSA2SDVtMTYgMVY1YTIgMiAwIDAgMC0yLTJINWMtMS4xIDAtMiAuOS0yIDJ2MTRjMCAxLjEuOSAyIDIgMmgxNGMxLjEgMCAyLS45IDItMnoiPjwvcGF0aD4KICAgICAgPC9zdmc+" id="i6r8rk" v-bind:src="gImage" v-bind:class="{
+    'border-[2px]': activeImage === i,
+    'border-rose-600':activeImage === i,
+    'scale-[1.1]' : activeImage === i,
+}" class="rounded-lg w-[100px] h-[100px] cursor-pointer" data-gjs-type="image" data-gjs-void="true"></div></section>
+      </div>
+      <div class="product-info flex flex-col justify-start" data-gjs-type="block" data-gjs-custom-name="right">
+        <p v-if="product.barcode" class="text-xs font-bold uppercase tracking-widest text-rose-600" data-gjs-type="text">SKU: ${ product.barcode }</p>
+        <h1 content-lang="javascript" class="product-name mt-2 text-3xl font-black tracking-tight text-stone-950 md:text-4xl text-right" data-gjs-tagName="h1" data-gjs-type="heading" data-gjs-tagname="h1">${ product.name }</h1>
+        <div class="mt-4 flex items-baseline gap-3" data-gjs-type="block">
+          
+          
+        </div>
+        <p v-if="product.description" content-lang="html" v-html="product.description" class="mt-4 text-base leading-relaxed text-right" data-gjs-type="text">product.description</p>
+        <div class="mt-6 flex flex-wrap items-center gap-2" data-gjs-type="block">
+          <span class="text-sm font-bold text-stone-700" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Variants:</span>
+          <div v-for="prop in product.properties" v-bind:key="prop._id" class="inline-flex" data-gjs-type="block">
+            <button v-on:click="selectedVariant = prop._id; quantity = 1" v-bind:class="{ 'bg-rose-600 text-white shadow-md shadow-rose-600/30': selectedVariant === prop._id, 'bg-white text-stone-700 ring-1 ring-stone-200 hover:ring-rose-300': selectedVariant !== prop._id }" aria-pressed="${ selectedVariant === prop._id }" class="px-4 py-2 rounded-xl text-sm font-bold transition-all" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">${ prop.key }</button>
+          </div>
+        </div>
+        <div class="mt-6 flex items-center gap-4 justify-between" data-gjs-type="block">
+          <label class="flex items-center gap-3 text-sm font-bold text-stone-700" data-gjs-type="label">Quantity
+            <div class="inline-flex items-center rounded-xl border border-stone-200 bg-white" data-gjs-type="block">
+              <button v-on:click="quantity > 1 && quantity--" v-bind:disabled="quantity <= 1" aria-label="Decrease" class="px-4 py-2 text-stone-700 font-bold transition disabled:opacity-40 disabled:cursor-not-allowed" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">−</button>
+              <span class="px-4 py-2 min-w-[3rem] text-center text-stone-900 font-black tabular-nums border-x border-stone-200" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">${ quantity }</span>
+              <button v-on:click="quantity++" aria-label="Increase" class="px-4 py-2 text-stone-700 font-bold transition hover:bg-rose-50 hover:text-rose-600" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">+</button>
+            </div>
+          </label>
+        </div>
+        <span content-lang="javascript" class="product-price text-3xl font-black text-rose-600 text-right mt-5" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">${ (selectedVariant ? (product.properties.find(p =&gt; p._id === selectedVariant)?.my_sale_price || product.my_sale_price) : product.my_sale_price) * quantity } EGP</span><div class="mt-8 pt-6 border-t border-stone-200" data-gjs-type="block">
+          <button v-on:click="addToCart(selectedVariant || product.properties[0]?._id, (selectedVariant ? (product.properties.find(p => p._id === selectedVariant)?.my_sale_price || product.my_sale_price) : product.my_sale_price), product._id, product, quantity)" class="w-full py-4 px-8 rounded-xl bg-rose-600 text-white font-black text-lg shadow-xl shadow-rose-600/25 transition-all hover:bg-rose-700 hover:shadow-rose-600/40 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-rose-300 focus:ring-offset-2" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Add to Cart</button>
+        </div>
+        <p class="mt-4 text-center text-xs text-stone-400" data-gjs-type="text">Free shipping on orders over 1,000 EGP</p>
+      </div>
+    </div>
+    <div v-if="product.faqs && product.faqs.length" class="mt-12" data-gjs-type="block">
+      <h2 class="text-2xl font-black text-stone-950 mb-6" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Frequently Asked Questions</h2>
+      <div class="space-y-4" data-gjs-type="block">
+        <div v-for="(faq, i) in product.faqs" v-bind:key="i" class="rounded-xl bg-white p-6 shadow-sm text-right" data-gjs-type="block">
+          <h3 class="font-bold text-stone-900 mb-2" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3">${ faq.question }</h3>
+          <p v-html="faq.answer" class="text-stone-600 no-drop" data-gjs-type="text">FAQ Answer</p>
+        </div>
+      </div>
+    </div>
+  </div>
+<section v-if="!product" class="section p-10 w-full h-full justify-center items-center flex" data-gjs-type="section" data-gjs-custom-name="Loader"><section inf-symbol-id="NTEyMQ12355-26" inf-class-name="inf-NTEyMQ12355-26" class="section p-10 flex justify-center items-center inf-NTEyMQ12355-26" data-gjs-type="section"><div inf-class-name="inf-NTE4MQ15227" class="inf-block p-10 drop w-[60px] h-[60px] rounded-full no-drop border-[3px] border-rose-600 border-b-transparent animate-spin inf-NTE4MQ15227" data-gjs-type="block"></div></section></section></section><section v-if="routeName.url === 'checkout'" v-auto-animate="true" v-scope="{ fullName: '', phone: '', address: '', city: '', notes: '', payment: 'cod', placed: false, error: '', get subtotal() { return cartItems.reduce((t, i) => t + (Number(i.property_price) || Number(getCartItemProperty(i.property_id, i)?.my_sale_price) || 0) * (i.qty || 1), 0) }, get shipping() { return this.subtotal === 0 || this.subtotal >= 1000 ? 0 : 50 }, get total() { return this.subtotal + this.shipping }, get isValid() { return this.fullName.trim().length > 2 && this.phone.trim().length >= 8 && this.address.trim().length > 5 && this.city.trim().length > 1 && cartItems.length > 0 }, placeOrder() { if (!this.isValid) { this.error = 'Please fill name, a valid phone, address and city, and make sure your cart is not empty.'; return } this.error = ''; this.placed = true; cartItems = []; localStorage.setItem('cart', JSON.stringify(cartItems)) } }" hide="false" class="section min-h-screen overflow-y-auto bg-rose-50 px-4 py-8 md:px-8" data-gjs-type="section" data-gjs-custom-name="checkout">
+        <div class="mx-auto w-full max-w-6xl" data-gjs-type="block">
+            <div class="mb-6 flex flex-wrap items-center justify-between gap-3" data-gjs-type="block">
+                <div class="inf-block p-10 flex flex-col gap-2" data-gjs-type="block">
+                    <p class="text-xs font-bold uppercase tracking-widest text-rose-600" data-gjs-type="text">Fatem
+                        Store</p>
+                    <h1 class="mt-1 text-3xl font-black text-stone-900 md:text-4xl" data-gjs-tagName="h1" data-gjs-type="heading" data-gjs-tagname="h1">Checkout</h1>
+                    <p class="mt-1 text-sm text-stone-500" data-gjs-type="text">Review your order and complete your
+                        details to place it.</p>
+                </div>
+                <button v-on:click.prevent="navigo.navigate('/')" class="cursor-pointer rounded-full bg-white px-5 py-2.5 text-sm font-bold text-stone-700 shadow-sm transition hover:bg-rose-100" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">← Back to shop</button>
+            </div>
+            <div class="mb-6 flex items-center gap-2 text-xs font-bold md:text-sm" data-gjs-type="block">
+                <span class="rounded-full bg-rose-600 px-4 py-2 text-white" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">1 · Cart</span><span class="h-px flex-1 bg-rose-200 no-drop drop" data-gjs-tagName="span" data-gjs-tagname="span"></span>
+                <span class="rounded-full bg-stone-900 px-4 py-2 text-white" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">2 · Checkout</span><span class="h-px flex-1 bg-rose-200 no-drop drop" data-gjs-tagName="span" data-gjs-tagname="span"></span>
+                <span class="rounded-full bg-white px-4 py-2 text-stone-500" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">3 · Done</span>
+            </div>
+            <div v-if="placed" class="rounded-3xl bg-white p-10 text-center shadow-sm" data-gjs-type="block">
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-3xl text-emerald-600" data-gjs-type="block">✓</div>
+                <h2 class="text-2xl font-black text-stone-900" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Order placed successfully!</h2>
+                <p class="mx-auto mt-2 max-w-md text-sm text-stone-500" data-gjs-type="text">Thank you, ${ fullName }.
+                    We will contact you on ${ phone } to confirm your order. Your cart has been cleared.</p>
+                <button v-on:click.prevent="navigo.navigate('/')" class="mt-6 cursor-pointer rounded-full bg-rose-600 px-8 py-3 text-sm font-bold text-white transition hover:bg-rose-700" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Continue shopping</button>
+            </div>
+            <div v-else="" class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_420px] mt-5" data-gjs-type="block">
+                <div class="flex flex-col gap-6" data-gjs-type="block">
+                    <div class="rounded-3xl bg-white p-6 shadow-sm md:p-8" data-gjs-type="block">
+                        <h2 class="mb-5 text-lg font-black text-stone-900" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Contact &amp; shipping</h2>
+                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2" data-gjs-type="block">
+                            <label class="flex flex-col gap-1.5 text-sm font-bold text-stone-700" data-gjs-type="label">Full name<input type="text" name="default-name" placeholder="e.g. Fatem Ahmed" v-model="fullName" class="rounded-xl border border-stone-200 bg-rose-50/50 px-4 py-3 font-normal outline-none transition focus:border-rose-500 focus:bg-white" data-gjs-type="input" data-gjs-void="true"></label>
+                            <label class="flex flex-col gap-1.5 text-sm font-bold text-stone-700" data-gjs-type="label">Phone<input type="tel" name="default-name" placeholder="01xxxxxxxxx" v-model="phone" dir="ltr" class="rounded-xl border border-stone-200 bg-rose-50/50 px-4 py-3 text-left font-normal outline-none transition focus:border-rose-500 focus:bg-white" data-gjs-type="input" data-gjs-void="true"></label>
+                            <label class="flex flex-col gap-1.5 text-sm font-bold text-stone-700 sm:col-span-2" data-gjs-type="label">Address<input type="text" name="default-name" placeholder="Street, building, apartment" v-model="address" class="rounded-xl border border-stone-200 bg-rose-50/50 px-4 py-3 font-normal outline-none transition focus:border-rose-500 focus:bg-white" data-gjs-type="input" data-gjs-void="true"></label>
+                            <label class="flex flex-col gap-1.5 text-sm font-bold text-stone-700" data-gjs-type="label">City / Governorate<input type="text" name="default-name" placeholder="Cairo" v-model="city" class="rounded-xl border border-stone-200 bg-rose-50/50 px-4 py-3 font-normal outline-none transition focus:border-rose-500 focus:bg-white" data-gjs-type="input" data-gjs-void="true"></label>
+                            <label class="flex flex-col gap-1.5 text-sm font-bold text-stone-700" data-gjs-type="label">Notes (optional)<input type="text" name="default-name" placeholder="Anything we should know?" v-model="notes" class="rounded-xl border border-stone-200 bg-rose-50/50 px-4 py-3 font-normal outline-none transition focus:border-rose-500 focus:bg-white" data-gjs-type="input" data-gjs-void="true"></label>
+                        </div>
+                    </div>
+                    <div class="rounded-3xl bg-white p-6 shadow-sm md:p-8" data-gjs-type="block">
+                        <h2 class="mb-4 text-lg font-black text-stone-900" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Payment method</h2>
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2" data-gjs-type="block">
+                            <label v-bind:class="payment === 'cod' ? 'border-rose-600 bg-rose-50' : 'border-stone-200 bg-white'" class="flex cursor-pointer items-center gap-3 rounded-2xl border-2 p-4 transition" data-gjs-type="label"><input type="radio" name="default-name" placeholder="Insert text here" v-model="payment" value="cod" class="accent-rose-600" data-gjs-type="input" data-gjs-void="true"><span data-gjs-tagName="span" data-gjs-tagname="span"><span class="block text-sm font-black text-stone-900" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Cash on delivery</span><span class="block text-xs text-stone-500" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Pay when you receive your order</span></span></label>
+                            <label v-bind:class="payment === 'card' ? 'border-rose-600 bg-rose-50' : 'border-stone-200 bg-white'" class="flex cursor-pointer items-center gap-3 rounded-2xl border-2 p-4 transition" data-gjs-type="label"><input type="radio" name="default-name" placeholder="Insert text here" v-model="payment" value="card" class="accent-rose-600" data-gjs-type="input" data-gjs-void="true"><span data-gjs-tagName="span" data-gjs-tagname="span"><span class="block text-sm font-black text-stone-900" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Card / wallet</span><span class="block text-xs text-stone-500" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">We will send you a payment link</span></span></label>
+                        </div>
+                        <p class="mt-3 text-xs text-stone-400" data-gjs-type="text">Free shipping on orders over 1,000
+                            EGP · otherwise 50 EGP.</p>
+                    </div>
+                <div class="absolute -top-24 -left-24 w-96 h-96 bg-rose-400/20 rounded-full blur-3xl liquid-blob-1 pointer-events-none no-drop drop" data-gjs-type="block"></div><div class="absolute -bottom-24 -right-24 w-96 h-96 bg-pink-400/20 rounded-full blur-3xl liquid-blob-2 pointer-events-none no-drop drop" data-gjs-type="block"></div></div>
+                <aside class="h-fit rounded-3xl bg-white p-6 shadow-sm lg:sticky lg:top-6" data-gjs-tagName="aside" data-gjs-tagname="aside">
+                    <h2 class="mb-4 text-lg font-black text-stone-900" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2">Order summary
+                        <span class="text-rose-600" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">(${ cartItems.length })</span>
+                    </h2>
+                    <div v-if="!cartItems.length" class="rounded-2xl bg-rose-50 p-5 text-center text-sm font-bold text-rose-600" data-gjs-type="block">Your cart is
+                        empty.<br class="drop" data-gjs-tagName="br" data-gjs-void="true" data-gjs-tagname="br"><button v-on:click.prevent="navigo.navigate('/')" class="mt-3 cursor-pointer rounded-full bg-rose-600 px-5 py-2 text-white" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Browse products</button>
+                    </div>
+                    <div v-else="" class="flex max-h-80 flex-col gap-3 overflow-y-auto pr-1" data-gjs-type="block">
+                        <div v-for="cartItem in cartItems" v-bind:key="cartItem.property_id" class="ring-1 rounded-3xl bg-white p-4 shadow-sm ring-rose-200" data-gjs-type="block">
+                            <div class="flex items-center gap-3" data-gjs-type="block">
+                                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3R5bGU9ImZpbGw6IHJnYmEoMCwwLDAsMC4xNSk7IHRyYW5zZm9ybTogc2NhbGUoMC43NSkiPgogICAgICAgIDxwYXRoIGQ9Ik04LjUgMTMuNWwyLjUgMyAzLjUtNC41IDQuNSA2SDVtMTYgMVY1YTIgMiAwIDAgMC0yLTJINWMtMS4xIDAtMiAuOS0yIDJ2MTRjMCAxLjEuOSAyIDIgMmgxNGMxLjEgMCAyLS45IDItMnoiPjwvcGF0aD4KICAgICAgPC9zdmc+" v-bind:src="cartItem.product_meta.image" v-bind:alt="cartItem.product_meta.name" class="h-14 w-14 shrink-0 rounded-xl object-cover bg-white no-drop" data-gjs-type="image" data-gjs-void="true">
+                                <div class="min-w-0 flex-1" data-gjs-type="block">
+                                    <p class="truncate text-sm font-black text-stone-900" data-gjs-type="text">
+                                        ${cartItem.product_meta.name}</p>
+                                    <p class="truncate text-xs text-stone-500" data-gjs-type="text">
+                                        ${getCartItemProperty(cartItem.property_id, cartItem)?.key || ''} ·
+                                        ${cartItem.property_price} EGP</p>
+                                </div>
+                                <button type="button" v-on:click="removeFromCart(cartItem.property_id)" aria-label="Remove item" class="shrink-0 rounded-full p-1.5 text-stone-400 transition hover:bg-white hover:text-rose-600" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">✕</button>
+                            </div>
+                            <div class="mt-3 flex items-center justify-between gap-3" data-gjs-type="block">
+                                <div class="inline-flex items-center rounded-full bg-white p-1 shadow-sm ring-1 gap-1 rounded-2xl p-1.5 ring-rose-200" data-gjs-type="block">
+                                    <button type="button" v-on:click="decQty(cartItem.property_id)" aria-label="Decrease quantity" class="flex items-center justify-center rounded-full font-black text-stone-700 transition hover:bg-rose-600 hover:text-white active:scale-90 h-8 w-8 text-lg ring-1 ring-rose-100 disabled:opacity-40 disabled:cursor-not-allowed" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">−</button>
+                                    <span class="w-8 text-center text-sm font-black tabular-nums text-stone-900" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">${cartItem.qty || 1}</span>
+                                    <button type="button" v-on:click="incQty(cartItem.property_id)" aria-label="Increase quantity" class="flex items-center justify-center rounded-full bg-rose-600 font-black text-white transition hover:bg-rose-700 active:scale-90 h-8 w-8 text-lg" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">+</button>
+                                </div>
+                                <p class="text-sm font-black text-rose-600" data-gjs-type="text">
+                                    ${getCartItemTotal(cartItem)} EGP</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-5 flex flex-col gap-2 border-t border-dashed border-stone-200 pt-4 text-sm" data-gjs-type="block">
+                        <div class="flex justify-between text-stone-600" data-gjs-type="block">
+                            <span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Subtotal</span><span class="font-bold text-stone-900" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">${ subtotal } EGP</span>
+                        </div>
+                        <div class="flex justify-between text-stone-600" data-gjs-type="block">
+                            <span class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Shipping</span><span v-bind:class="shipping === 0 ? 'font-bold text-emerald-600' : 'font-bold text-stone-900'" class="p-10" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">${ shipping === 0 ? 'Free' : shipping + ' EGP' }</span>
+                        </div>
+                        <div class="flex justify-between border-t border-stone-100 pt-3 text-base" data-gjs-type="block">
+                            <span class="font-black text-stone-900" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">Total</span><span class="rounded-full bg-rose-600 px-4 py-1 font-black text-white" data-gjs-tagName="span" data-gjs-type="text" data-gjs-tagname="span">${ total } EGP</span>
+                        </div>
+                    </div>
+                    <p v-if="error" class="mt-4 rounded-xl bg-red-50 px-4 py-3 text-xs font-bold text-red-600" data-gjs-type="text">${ error }</p>
+                    <button v-on:click="placeOrder()" class="mt-5 w-full cursor-pointer rounded-full bg-rose-600 py-3.5 text-sm font-black text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Place order · ${ total } EGP</button>
+                    <p class="mt-3 text-center text-[11px] text-stone-400" data-gjs-type="text">By placing this order
+                        you agree to be contacted to confirm delivery.</p>
+                </aside>
+            </div>
+        </div>
+    </section><section id="shop-page" v-if="routeName.url === 'shop' || routeName.url === 'offers'" v-scope="{ products: [], loading: true, loadingMore: false, hasMore: true, page: 1, pageSize: 24, searchQuery: '', sortBy: 'newest', pickerId: null, get offersOnly() { return routeName.url === 'offers' }, get visibleProducts() { const q = this.searchQuery.trim().toLowerCase(); let list = this.products.filter(p => (!this.offersOnly || p.discount) && (!q || (p.name || '').toLowerCase().includes(q))); if (this.sortBy === 'price-asc') list = [...list].sort((a, b) => this.priceOf(a) - this.priceOf(b)); if (this.sortBy === 'price-desc') list = [...list].sort((a, b) => this.priceOf(b) - this.priceOf(a)); if (this.sortBy === 'name') list = [...list].sort((a, b) => (a.name || '').localeCompare(b.name || '')); return list }, priceOf(p) { return Number(p.properties?.[0]?.my_sale_price ?? p.my_sale_price) || 0 }, quickAdd(product) { const props = product.properties || []; if (props.length > 1) { this.pickerId = product._id; return } const p = props[0] || { _id: product._id, my_sale_price: product.my_sale_price }; addToCart(p._id, p.my_sale_price, product._id, product) }, addVariant(product, property) { addToCart(property._id, property.my_sale_price, product._id, product); this.pickerId = null }, async load(more) { if (more && (this.loadingMore || !this.hasMore)) return; if (more) { this.loadingMore = true } else { this.loading = true } try { const res = await getSafkaProducts({ page: this.page, limit: this.pageSize }); const batch = res.success ? (res.products || []) : []; const seen = new Set(this.products.map(p => p._id)); const fresh = batch.filter(p => !seen.has(p._id)); this.products = [...this.products, ...fresh]; this.hasMore = fresh.length > 0 && batch.length >= this.pageSize; this.page++ } catch (e) { console.error(e); setStatus('Could not load products. Please try again.', 'error'); this.hasMore = false } finally { this.loading = false; this.loadingMore = false } } }" v-on:vue:mounted="load(false)" class="section h-screen overflow-y-auto bg-rose-50 px-4 py-8 md:px-8" data-gjs-type="section"><div class="mx-auto w-full max-w-7xl" data-gjs-type="block"><div class="mb-10 flex items-center justify-between rounded-lg bg-white/40 px-2 py-2 backdrop-blur-md" data-gjs-type="block"><button type="button" v-on:click.prevent="navigo.navigate('/')" aria-label="Back to home" class="cursor-pointer text-3xl font-bold text-rose-600 md:text-5xl" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Fatem</button><button type="button" v-on:click.prevent="navigo.navigate('checkout')" class="cursor-pointer rounded-full bg-rose-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-rose-700" data-gjs-tagName="button" data-gjs-tagname="button">Checkout · <span v-text="cartItems.length" class="no-drop drop" data-gjs-tagName="span" data-gjs-tagname="span"></span></button></div><div class="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-gjs-type="block"><div class="max-w-2xl" data-gjs-type="block"><span v-text="offersOnly ? 'SPECIAL OFFERS' : 'WORTH DISCOVERING'" class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest text-rose-600 no-drop drop" data-gjs-tagName="span" data-gjs-tagname="span"></span><h1 class="mt-5 text-3xl font-extrabold tracking-tight text-stone-950 sm:text-4xl lg:text-5xl" data-gjs-tagName="h1" data-gjs-type="heading" data-gjs-tagname="h1"><span v-text="offersOnly ? 'Offers worth' : 'All our'" class="no-drop drop" data-gjs-tagName="span" data-gjs-tagname="span"></span> <span v-text="offersOnly ? 'exploring.' : 'products.'" class="text-rose-600 no-drop drop" data-gjs-tagName="span" data-gjs-tagname="span"></span></h1><p v-text="offersOnly ? 'Handpicked deals and promotions from our shopping partners.' : 'Browse the full collection and find something you love.'" class="mt-4 max-w-xl text-base leading-8 text-stone-500 no-drop" data-gjs-type="text">Insert your text here</p></div><div class="flex shrink-0 gap-2 self-start sm:self-auto" data-gjs-type="block"><button type="button" v-on:click.prevent="navigo.navigate('shop')" v-bind:class="offersOnly ? 'bg-white text-stone-700 ring-1 ring-stone-200' : 'bg-rose-600 text-white'" class="cursor-pointer rounded-full px-5 py-2.5 text-sm font-bold transition" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">All products</button><button type="button" v-on:click.prevent="navigo.navigate('offers')" v-bind:class="offersOnly ? 'bg-rose-600 text-white' : 'bg-white text-stone-700 ring-1 ring-stone-200'" class="cursor-pointer rounded-full px-5 py-2.5 text-sm font-bold transition" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Offers</button></div></div><div class="mb-6 flex flex-col gap-3 sm:flex-row" data-gjs-type="block"><label for="shop-search" class="sr-only" data-gjs-type="label">Search products</label><input type="search" name="default-name" placeholder="Search products..." id="shop-search" v-model="searchQuery" dir="auto" class="w-full flex-1 rounded-xl border border-rose-200 bg-white px-4 py-3 text-stone-900 outline-none focus:ring-2 focus:ring-rose-600" data-gjs-type="input" data-gjs-void="true"><label for="shop-sort" class="sr-only" data-gjs-type="label">Sort products</label><select id="shop-sort" v-model="sortBy" class="rounded-xl border border-rose-200 bg-white px-4 py-3 text-stone-900 outline-none focus:ring-2 focus:ring-rose-600" data-gjs-tagName="select" data-gjs-tagname="select"><option value="newest" class="p-10" data-gjs-tagName="option" data-gjs-type="text" data-gjs-tagname="option">Default order</option><option value="price-asc" class="p-10" data-gjs-tagName="option" data-gjs-type="text" data-gjs-tagname="option">Price: Low to High</option><option value="price-desc" class="p-10" data-gjs-tagName="option" data-gjs-type="text" data-gjs-tagname="option">Price: High to Low</option><option value="name" class="p-10" data-gjs-tagName="option" data-gjs-type="text" data-gjs-tagname="option">Name: A to Z</option></select></div><p v-if="!loading" class="mb-4 text-sm text-stone-500" data-gjs-type="text"><span v-text="visibleProducts.length" class="font-bold text-stone-900 no-drop drop" data-gjs-tagName="span" data-gjs-tagname="span"></span> products found</p><div v-if="loading" class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" data-gjs-type="block"><div v-for="n in 8" v-bind:key="n" class="no-drop aspect-[4/5] animate-pulse rounded-3xl bg-stone-200 drop" data-gjs-type="block"></div></div><div v-else-if="!visibleProducts.length" class="rounded-3xl bg-white p-10 text-center shadow-sm" data-gjs-type="block"><h2 v-text="offersOnly ? 'No offers in the products loaded so far' : 'No products match your search'" class="text-lg font-black text-stone-900 no-drop" data-gjs-tagName="h2" data-gjs-type="heading" data-gjs-tagname="h2"></h2><p class="mt-2 text-sm text-stone-500" data-gjs-type="text">Try a different search, or load more products below.</p><button v-if="searchQuery" type="button" v-on:click.prevent="searchQuery = ''" class="mt-5 cursor-pointer rounded-full bg-rose-600 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-rose-700" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Clear search</button></div><div v-else="" v-auto-animate="true" class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" data-gjs-type="block"><div v-for="product in visibleProducts" v-bind:key="product._id" class="group relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-white p-3 shadow-sm ring-1 ring-rose-100" data-gjs-type="block"><a v-bind:href="'#/product/' + product._id" v-on:click.prevent="navigo.navigate('product/' + product._id)" v-bind:aria-label="'View ' + product.name" class="relative mb-4 block aspect-[4/5] overflow-hidden rounded-2xl bg-stone-100" data-gjs-type="link"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIHZpZXdCb3g9IjAgMCAyNCAyNCIgc3R5bGU9ImZpbGw6IHJnYmEoMCwwLDAsMC4xNSk7IHRyYW5zZm9ybTogc2NhbGUoMC43NSkiPgogICAgICAgIDxwYXRoIGQ9Ik04LjUgMTMuNWwyLjUgMyAzLjUtNC41IDQuNSA2SDVtMTYgMVY1YTIgMiAwIDAgMC0yLTJINWMtMS4xIDAtMiAuOS0yIDJ2MTRjMCAxLjEuOSAyIDIgMmgxNGMxLjEgMCAyLS45IDItMnoiPjwvcGF0aD4KICAgICAgPC9zdmc+" v-bind:src="product.image" v-bind:alt="product.name" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" data-gjs-type="image" data-gjs-void="true"><span v-if="product.discount" v-text="product.discount" class="absolute left-3 top-3 rounded-full bg-rose-600 px-3 py-1.5 text-[10px] font-extrabold tracking-wide text-white sm:text-xs no-drop drop" data-gjs-tagName="span" data-gjs-tagname="span"></span></a><div class="flex flex-1 flex-col gap-2 px-1" data-gjs-type="block"><h3 dir="auto" v-text="product.name" class="truncate text-center text-sm font-bold text-stone-950 transition-colors group-hover:text-rose-600 sm:text-base no-drop" data-gjs-tagName="h3" data-gjs-type="heading" data-gjs-tagname="h3"></h3><p class="text-center text-sm font-black text-rose-600 sm:text-base" data-gjs-type="text">${ priceOf(product) } EGP</p><button type="button" v-on:click.prevent="quickAdd(product)" class="mt-auto w-full cursor-pointer rounded-xl bg-rose-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-rose-700" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Add to cart</button></div><div v-if="pickerId === product._id" class="absolute inset-0 z-10 flex flex-col gap-2 overflow-y-auto rounded-3xl bg-rose-50/90 p-3 backdrop-blur-sm" data-gjs-type="block"><div v-for="property in product.properties" v-bind:key="property._id" class="flex flex-col gap-2 rounded-lg border-2 border-rose-600 bg-rose-100 p-2" data-gjs-type="block"><p dir="auto" v-text="property.key" class="rounded-full bg-white px-3 py-1 text-center text-sm font-bold text-stone-900 no-drop" data-gjs-type="text">Insert your text here</p><div class="flex items-center justify-between gap-2" data-gjs-type="block"><button type="button" v-on:click.prevent="addVariant(product, property)" v-bind:aria-label="'Add ' + property.key + ' to cart'" class="h-7 w-7 shrink-0 cursor-pointer rounded-full bg-rose-600 text-white" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">+</button><p class="truncate rounded-xl bg-white px-3 py-1 text-center text-sm font-bold text-rose-600" data-gjs-type="text">${ property.my_sale_price } EGP</p></div></div><button type="button" v-on:click.prevent="pickerId = null" class="cursor-pointer rounded-xl bg-rose-600 px-4 py-2 text-sm font-bold text-white" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Close</button></div></div></div><div v-if="!loading && hasMore" class="mt-10 flex justify-center" data-gjs-type="block"><button type="button" v-on:click.prevent="load(true)" v-bind:disabled="loadingMore" v-text="loadingMore ? 'Loading...' : 'Load more'" class="cursor-pointer rounded-full bg-rose-600 px-8 py-3 text-sm font-bold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50 no-drop drop" data-gjs-tagName="button" data-gjs-tagname="button"></button></div><p class="mt-10 text-center text-xs leading-6 text-stone-400" data-gjs-type="text">Product prices and availability are subject to change on the seller's website.</p></div></section>
+      
+        <script    src="./libs/js/footer/navigo.js" ></script>
+<script    src="./libs/js/footer/tqsheet.js" ></script>
+<script    src="./libs/js/footer/toastify-js.js" ></script>
+<script    src="./libs/js/footer/notyf.js" ></script>
+
+        <script src="./global/global.js"></script>
+        <script src="./libs/js/infinitely.js" ></script>
+<script src="./libs/js/dev.js" ></script>
+<script src="./libs/js/swiper.js" ></script>
+<script src="./libs/js/swiper-element.js" ></script>
+<script src="./libs/js/gsap.min.js" ></script>
+<script src="./libs/js/scrollTrigger.js" ></script>
+<script src="./libs/js/splitText.js" ></script>
+<script src="./js/motions/index.js" ></script>
+<script src="./js/index.js" ></script>
+<script src="./libs/js/initGsap.js" ></script>
+<script src="./libs/js/auto-animate.js" ></script>
+<script src="./libs/js/petite-vue-animated.js" ></script>
+<script src="./libs/js/pVuePlugins.js" ></script>
+<script src="./libs/js/p-vue.js" ></script>
+<script src="./libs/js/initPVue.js" ></script>
+
+          </body>
+          </html>
+          

@@ -1,0 +1,35 @@
+{
+  "cart_items":[ {
+    "product_id": "product_id",
+    "property_id": "property_id",
+    "property_pirce": 0,
+    "product_meta": {
+      "_id": "6ace27c48e0e888bb5ed155b",
+      "name": "أداة التقاط مغناطيسية قابلة للتمديد بإضاءة led",
+      "barcode": "oJkmVIj",
+      "sale_price": 185,
+      "images": [
+        "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1791895514605-76828D91-3703-4AE2-BEF6-D15FCD6FEF77.webp",
+        "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1791895514607-A1D02A14-430F-474A-B2BC-3C2B04291D1E.webp",
+        "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1791895514607-5235D962-B623-47E1-87FF-0C0AEA17ECA3.webp",
+        "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1791895514608-IMG_1786.webp"
+      ],
+      "image": "https://safka.fra1.cdn.digitaloceanspaces.com/media/products/1791895514605-76828D91-3703-4AE2-BEF6-D15FCD6FEF77.webp",
+      "description": "<strong>أداة التقاط مغناطيسية قابلة للتمديد بإضاءة LED</strong><br><h2><br></h2><div dir=\"rtl\" style=\"text-align: right\"><br></div><strong>ودّع معاناة وقوع المسامير والقطع المعدنية في الأماكن الضيقة وصعبة الوصول!</strong><br><div dir=\"rtl\" style=\"text-align: right\"><br></div><strong>مع أداة الالتقاط المغناطيسية التلسكوبية، هتقدر توصل للقطع المعدنية الصغيرة وتلتقطها بسهولة من غير ما تفك أو تحرك حاجات من مكانها، بفضل الرأس المغناطيسية القوية وإضاءة LED اللي بتساعدك تشوف في الأماكن المظلمة.</strong><br><div dir=\"rtl\" style=\"text-align: right\"><br></div><strong>أهم المميزات</strong><br><strong>رأس مغناطيسية: تساعدك تلتقط المسامير والصواميل والقطع الحديدية الصغيرة بسهولة.</strong><br><ul><li><br></li></ul><strong>قابلة للتمديد: عصا تلسكوبية بتساعدك توصل للأماكن البعيدة والضيقة.</strong><br><ul><li><br></li></ul><strong>إضاءة LED مدمجة: لرؤية أوضح أثناء البحث في الأماكن المظلمة.</strong><br><ul><li><br></li></ul><strong>تصميم عملي وخفيف: سهلة الاستخدام والحمل والتخزين.</strong><br><ul><li><br></li></ul><strong>مقبض مريح: بيساعدك تتحكم في الأداة أثناء الاستخدام.</strong><br><ul><li><br></li></ul><strong>متعددة الاستخدامات: مثالية لصيانة السيارات، والورش، والأعمال المنزلية.</strong><br><ul><li><br></li></ul><strong>محتويات المنتج</strong><br><strong>أداة التقاط مغناطيسية تلسكوبية قابلة للتمديد.</strong><br><ul><li><br></li></ul><strong>كشاف LED مدمج في الرأس.</strong><br><ul><li><br></li></ul><strong>مقبض مريح للإمساك والتحكم.</strong><br><ul><li><br></li></ul><strong>أداة صغيرة هتوفر عليك وقت ومجهود كبير في الوصول للقطع المعدنية اللي صعب توصلها بإيدك!</strong><br><div dir=\"rtl\" style=\"text-align: right\"><br></div><strong>اطلبها دلوقتي وخليها دايمًا في شنطة عدتك.</strong><br><div dir=\"rtl\" style=\"text-align: right\"><br></div>",
+      "note": "سعر البيع المقترح 400 عمولتك 215",
+      "media_url": "https://drive.google.com/drive/folders/1a5hLZq1tnK0Cz_mXQNllZs0b8QHq4-i9",
+      "properties": [
+        {
+          "_id": "6ace27c48e0e888bb5ed155c",
+          "key": "مستوردة",
+          "value": 98,
+          "min": 100,
+          "sale_price": 185,
+          "is_available": true
+        }
+      ],
+      "is_active": true,
+      "faqs": []
+    }
+  }]
+}
